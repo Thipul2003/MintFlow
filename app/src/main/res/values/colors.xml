@@ -8,5 +8,6 @@
     <color name="light_grey">#69AEA9</color>
     <color name="dark_grey">#438883</color>
     <color name="super_dark_grey">#444444</color>
-    <color name="light_blue">#BFCFDF</color>
+    <color name="light_blue">#EEE5FF</color>
+    <color name="text_color1">#1F2937</color>
 </resources>
