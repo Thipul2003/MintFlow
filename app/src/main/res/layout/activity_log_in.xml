@@ -52,6 +52,7 @@
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="25dp"
                 android:layout_marginEnd="15dp"
+                app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="10dp">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -88,7 +89,7 @@
                         <com.google.android.material.textfield.TextInputEditText
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:drawableLeft="@drawable/email"
+                            android:drawableStart="@drawable/email"
                             android:drawablePadding="20dp"
                             android:drawableTint="@color/light_grey"
                             android:fontFamily="@font/inter_regular"
@@ -123,7 +124,7 @@
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <Button
-                        android:id="@+id/button2"
+                        android:id="@+id/loginBtn"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="35dp"
@@ -146,20 +147,9 @@
                         android:fontFamily="@font/inter_semi_bold"
                         android:text="@string/text10"
                         android:textColor="@color/primary"
-                        app:layout_constraintEnd_toEndOf="@+id/button2"
-                        app:layout_constraintStart_toStartOf="@+id/button2"
-                        app:layout_constraintTop_toBottomOf="@+id/button2" />
-
-                    <TextView
-                        android:id="@+id/textView9"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="15dp"
-                        android:text="@string/text12"
-                        android:textColor="@color/dark_grey"
-                        android:textSize="16sp"
-                        app:layout_constraintStart_toStartOf="@+id/textInputLayout"
-                        app:layout_constraintTop_toBottomOf="@+id/textInputLayout" />
+                        app:layout_constraintEnd_toEndOf="@+id/loginBtn"
+                        app:layout_constraintStart_toStartOf="@+id/loginBtn"
+                        app:layout_constraintTop_toBottomOf="@+id/loginBtn" />
 
                     <Button
                         android:id="@+id/button3"
@@ -181,7 +171,7 @@
                         app:iconTintMode="multiply"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toStartOf="@+id/button4"
-                        app:layout_constraintStart_toStartOf="@+id/button2"
+                        app:layout_constraintStart_toStartOf="@+id/loginBtn"
                         app:layout_constraintTop_toBottomOf="@+id/textView7"
                         app:strokeColor="@color/light_grey"
                         app:strokeWidth="1dp" />
@@ -203,7 +193,7 @@
                         app:iconGravity="textStart"
                         app:iconPadding="8dp"
                         app:iconTintMode="multiply"
-                        app:layout_constraintEnd_toEndOf="@+id/button2"
+                        app:layout_constraintEnd_toEndOf="@+id/loginBtn"
                         app:layout_constraintStart_toEndOf="@+id/button3"
                         app:layout_constraintTop_toTopOf="@+id/button3"
                         app:strokeColor="@color/light_grey"
@@ -231,7 +221,7 @@
                     android:textSize="16sp" />
 
                 <TextView
-                    android:id="@+id/textView11"
+                    android:id="@+id/navigateToSignUp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"

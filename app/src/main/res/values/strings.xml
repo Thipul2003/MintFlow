@@ -10,8 +10,17 @@
     <string name="text8">Don’t have an account yet?</string>
     <string name="text9">Sign Up</string>
     <string name="text10">Forgot Password?</string>
-    <string name="text11"></string>
-    <string name="text12"></string>
+    <string name="text11">By signing up, you agree to the</string>
+    <string name="text12">Terms of Service and Privacy Policy</string>
+    <string name="text13">Or with</string>
+    <string name="text14">Create Account</string>
+    <string name="text15">SignUp with Google</string>
+    <string name="text16"></string>
+    <string name="text17"></string>
+    <string name="text18"></string>
+    <string name="text19"></string>
+    <string name="text20"></string>
+    <string name="text21"></string>
 
 
     <string name="btn_text1">Get Started</string>
@@ -28,7 +37,7 @@
 
     <string name="hint1">your@email.com</string>
     <string name="hint2">••••••••</string>
-    <string name="hint3">Enter your name</string>
-    <string name="hint4">Enter your email</string>
-    <string name="hint5">Create password</string>
+    <string name="hint3">Name</string>
+    <string name="hint4">Email</string>
+    <string name="hint5">Password</string>
 </resources>

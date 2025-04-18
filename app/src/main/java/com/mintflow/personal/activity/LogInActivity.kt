@@ -1,6 +1,10 @@
 package com.mintflow.personal.activity
 
+import android.content.Intent
+import android.graphics.Paint
 import android.os.Bundle
+import android.widget.Button
+import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -16,6 +20,14 @@ class LogInActivity : AppCompatActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
+        }
+        val loginBtn = findViewById<Button>(R.id.loginBtn)
+        val navigateToSignUpBtn = findViewById<TextView>(R.id.navigateToSignUp)
+
+        navigateToSignUpBtn.paintFlags = navigateToSignUpBtn.paintFlags or Paint.UNDERLINE_TEXT_FLAG
+
+        navigateToSignUpBtn.setOnClickListener {
+            startActivity(Intent(this, SignUpActivity::class.java))
         }
     }
 }

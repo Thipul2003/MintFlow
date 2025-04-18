@@ -7,7 +7,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
 import com.mintflow.personal.R
 
@@ -22,7 +21,7 @@ class OnBoardingActivity : AppCompatActivity() {
             insets
         }
         val getStartedBtn = findViewById<MaterialButton>(R.id.getStartedBtn)
-        val navigateToLoginBtn = findViewById<TextView>(R.id.navigateToLoginBtn)
+        val navigateToLoginBtn = findViewById<TextView>(R.id.navigateToLoginFromGetStartedBtn)
 
         getStartedBtn.setOnClickListener {
 
