@@ -1,14 +1,12 @@
 package com.mintflow.personal.activity
 
 import android.annotation.SuppressLint
-import android.app.Fragment
 import android.content.res.ColorStateList
 import android.os.Bundle
-import android.widget.Button
+import android.widget.ImageButton
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.mintflow.personal.R
@@ -18,6 +16,8 @@ import com.mintflow.personal.fragment.ProfileFragment
 import com.mintflow.personal.fragment.TransactionFragment
 
 class MainActivity : AppCompatActivity() {
+    private var toggle = true
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -32,6 +32,10 @@ class MainActivity : AppCompatActivity() {
         val transactionNav = findViewById<TextView>(R.id.transaction_nav)
         val budgetNav = findViewById<TextView>(R.id.budget_nav)
         val profileNav = findViewById<TextView>(R.id.profile_nav)
+        val addBtn = findViewById<ImageButton>(R.id.addBtn)
+        val addIncomeBtn = findViewById<ImageButton>(R.id.incomeBtn)
+        val addExpenseBtn = findViewById<ImageButton>(R.id.expenseBtn)
+        val transactionBtn = findViewById<ImageButton>(R.id.transactionBtn)
         val fragmentViewId = R.id.fragmentContainerView
 
         changeFragment(
@@ -84,6 +88,25 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
+        addBtn.setOnClickListener {
+            if (toggle) {
+                startAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn)
+                toggle = false
+            } else {
+                reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn)
+                toggle = true
+            }
+        }
+
+        addIncomeBtn.setOnClickListener {
+            reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn)
+        }
+        addExpenseBtn.setOnClickListener {
+            reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn)
+        }
+        transactionBtn.setOnClickListener {
+            reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn)
+        }
 
     }
 
@@ -106,5 +129,75 @@ class MainActivity : AppCompatActivity() {
             ColorStateList.valueOf(resources.getColor(R.color.light_grey))
         supportFragmentManager.beginTransaction()
             .replace(fragmentViewId, fragment).commit()
+    }
+
+    private fun startAnimation(
+        addBtn: ImageButton,
+        addIncomeBtn: ImageButton,
+        addExpenseBtn: ImageButton,
+        transactionBtn: ImageButton
+    ) {
+        rotate45(addBtn)
+        moveIncomeBtn(addIncomeBtn)
+        moveExpenseBtn(addExpenseBtn)
+        moveTransactionBtn(transactionBtn)
+    }
+
+    private fun reverseAnimation(
+        addBtn: ImageButton,
+        addIncomeBtn: ImageButton,
+        addExpenseBtn: ImageButton,
+        transactionBtn: ImageButton
+    ) {
+        rotateBack(addBtn)
+        moveBack(addIncomeBtn)
+        moveBack(addExpenseBtn)
+        moveBack(transactionBtn)
+
+    }
+
+    private fun rotate45(view: ImageButton) {
+        view.animate()
+            .rotation(45f)
+            .setDuration(300)
+            .start()
+    }
+
+    private fun rotateBack(view: ImageButton) {
+        view.animate()
+            .rotation(0f)
+            .setDuration(300)
+            .start()
+    }
+
+    private fun moveIncomeBtn(view: ImageButton) {
+        view.animate()
+            .translationX(130f)
+            .translationY(-100f)
+            .setDuration(300)
+            .start()
+    }
+
+    private fun moveExpenseBtn(view: ImageButton) {
+        view.animate()
+            .translationX(-130f)
+            .translationY(-100f)
+            .setDuration(300)
+            .start()
+    }
+
+    private fun moveTransactionBtn(view: ImageButton) {
+        view.animate()
+            .translationY(-200f)
+            .setDuration(300)
+            .start()
+    }
+
+    private fun moveBack(view: ImageButton) {
+        view.animate()
+            .translationX(0f)
+            .translationY(0f)
+            .setDuration(300)
+            .start()
     }
 }

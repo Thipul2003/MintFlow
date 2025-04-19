@@ -5,7 +5,6 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/light_blue"
     tools:context=".activity.MainActivity">
 
     <FrameLayout
@@ -23,6 +22,7 @@
             android:name="com.mintflow.personal.fragment.HomeFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
+
     </FrameLayout>
 
     <ImageView
@@ -38,7 +38,7 @@
         app:srcCompat="@drawable/navigation_panel" />
 
     <ImageButton
-        android:id="@+id/imageButton"
+        android:id="@+id/addBtn"
         android:layout_width="75dp"
         android:layout_height="75dp"
         android:layout_marginBottom="42dp"
@@ -50,7 +50,41 @@
         app:layout_constraintStart_toStartOf="parent"
         app:srcCompat="@drawable/plus" />
 
+    <ImageButton
+        android:id="@+id/incomeBtn"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:background="@drawable/circle_income"
+        app:layout_constraintBottom_toBottomOf="@+id/addBtn"
+        app:layout_constraintEnd_toEndOf="@+id/addBtn"
+        app:layout_constraintStart_toStartOf="@+id/addBtn"
+        app:layout_constraintTop_toTopOf="@+id/addBtn"
+        app:srcCompat="@drawable/income" />
+
+    <ImageButton
+        android:id="@+id/expenseBtn"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:background="@drawable/circle_expense"
+        app:layout_constraintBottom_toBottomOf="@+id/addBtn"
+        app:layout_constraintEnd_toEndOf="@+id/addBtn"
+        app:layout_constraintStart_toStartOf="@+id/addBtn"
+        app:layout_constraintTop_toTopOf="@+id/addBtn"
+        app:srcCompat="@drawable/expense" />
+
+    <ImageButton
+        android:id="@+id/transactionBtn"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:background="@drawable/button_ripple"
+        app:layout_constraintBottom_toBottomOf="@+id/addBtn"
+        app:layout_constraintEnd_toEndOf="@+id/addBtn"
+        app:layout_constraintStart_toStartOf="@+id/addBtn"
+        app:layout_constraintTop_toTopOf="@+id/addBtn"
+        app:srcCompat="@drawable/currency_exchange" />
+
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/constraintLayout"
         android:layout_width="0dp"
         android:layout_height="0dp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -111,6 +145,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@+id/budget_nav"
             app:layout_constraintTop_toTopOf="parent" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
