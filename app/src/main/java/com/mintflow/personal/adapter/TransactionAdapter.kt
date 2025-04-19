@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.mintflow.personal.R
 import com.mintflow.personal.model.Transaction
@@ -21,7 +22,7 @@ class TransactionAdapter(
     private val iconColorMap = HashMap<String, Int>()
     private val bgColorMap = HashMap<String, Int>()
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TransactionVH {
+    init {
         iconMap["Food"] = R.drawable.food
         iconMap["Transport"] = R.drawable.transport
         iconMap["Bills"] = R.drawable.bills
@@ -30,7 +31,7 @@ class TransactionAdapter(
         iconMap["Shopping"] = R.drawable.shopping
         iconMap["Health"] = R.drawable.personal_care
         iconMap["Education"] = R.drawable.education
-        iconMap["Personal_care"] = R.drawable.health
+        iconMap["Personal Care"] = R.drawable.health
         iconMap["Salary"] = R.drawable.sallary
         iconMap["Savings"] = R.drawable.savings
         iconMap["Travel"] = R.drawable.travel
@@ -47,7 +48,7 @@ class TransactionAdapter(
         iconColorMap["Shopping"] = R.color.shopping_icon
         iconColorMap["Health"] = R.color.health_icon
         iconColorMap["Education"] = R.color.education_icon
-        iconColorMap["Personal_care"] = R.color.personal_icon
+        iconColorMap["Personal Care"] = R.color.personal_icon
         iconColorMap["Salary"] = R.color.work_icon
         iconColorMap["Savings"] = R.color.savings_icon
         iconColorMap["Travel"] = R.color.travel_icon
@@ -72,7 +73,9 @@ class TransactionAdapter(
         bgColorMap["Pets"] = R.color.pets_bg
         bgColorMap["Debt Payment"] = R.color.debt_bg
         bgColorMap["Subscription"] = R.color.subscription_bg
+    }
 
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TransactionVH {
         val view =
             LayoutInflater.from(parent.context)
                 .inflate(R.layout.transaction_view_item, parent, false)
@@ -84,23 +87,30 @@ class TransactionAdapter(
 
         val date = transaction.date
         val price = "$" + transaction.price.toString()
-        val stringDate = SimpleDateFormat.getTimeInstance().format(date).format("hh:MM")
+        val formatter = SimpleDateFormat("hh:mm a") // or "HH:mm" for 24hr format
+        val stringDate = formatter.format(date)
 
         holder.title.text = transaction.title
         holder.category.text = transaction.category
         holder.time.text = stringDate
 
         if (transaction.type == "Expense") {
-            holder.price.setTextColor(context.resources.getColor(R.color.red))
+            holder.price.setTextColor(ContextCompat.getColor(context, R.color.red))
             holder.price.text = "- " + price
         } else if (transaction.type == "Income") {
-            holder.price.setTextColor(context.resources.getColor(R.color.green))
+            holder.price.setTextColor(ContextCompat.getColor(context, R.color.green))
             holder.price.text = "+ " + price
         }
 
         if (iconMap.containsKey(transaction.category)) {
-            holder.image.setColorFilter(context.resources.getColor(iconColorMap[transaction.category]!!))
-            holder.image.backgroundTintList = context.getColorStateList(bgColorMap[transaction.category]!!)
+            holder.image.setColorFilter(
+                ContextCompat.getColor(
+                    context,
+                    iconColorMap[transaction.category]!!
+                )
+            )
+            holder.image.backgroundTintList =
+                ContextCompat.getColorStateList(context, bgColorMap[transaction.category]!!)
             holder.image.setImageResource(iconMap[transaction.category]!!)
         }
 

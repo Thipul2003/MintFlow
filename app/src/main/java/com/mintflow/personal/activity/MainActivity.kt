@@ -1,6 +1,7 @@
 package com.mintflow.personal.activity
 
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.widget.ImageButton
@@ -8,6 +9,7 @@ import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.mintflow.personal.R
@@ -102,9 +104,16 @@ class MainActivity : AppCompatActivity() {
 
         addIncomeBtn.setOnClickListener {
             reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn, main)
+            val intent = Intent(this, IncomeExpenseActivity::class.java)
+            intent.putExtra("type", "Income")
+            startActivity(intent)
+
         }
         addExpenseBtn.setOnClickListener {
             reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn, main)
+            val intent = Intent(this, IncomeExpenseActivity::class.java)
+            intent.putExtra("type", "Expense")
+            startActivity(intent)
         }
         transactionBtn.setOnClickListener {
             reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn, main)
@@ -122,15 +131,18 @@ class MainActivity : AppCompatActivity() {
         fragmentViewId: Int
     ) {
         selectedView.compoundDrawableTintList =
-            ColorStateList.valueOf(resources.getColor(R.color.primary))
+            ColorStateList.valueOf(ContextCompat.getColor(this, R.color.primary))
         other1.compoundDrawableTintList =
-            ColorStateList.valueOf(resources.getColor(R.color.light_grey))
+            ColorStateList.valueOf(ContextCompat.getColor(this, R.color.light_grey))
         other2.compoundDrawableTintList =
-            ColorStateList.valueOf(resources.getColor(R.color.light_grey))
+            ColorStateList.valueOf(ContextCompat.getColor(this, R.color.light_grey))
         other3.compoundDrawableTintList =
-            ColorStateList.valueOf(resources.getColor(R.color.light_grey))
-        supportFragmentManager.beginTransaction()
-            .replace(fragmentViewId, fragment).commit()
+            ColorStateList.valueOf(ContextCompat.getColor(this, R.color.light_grey))
+        if (supportFragmentManager.findFragmentById(fragmentViewId)?.javaClass != fragment.javaClass) {
+            supportFragmentManager.beginTransaction()
+                .replace(fragmentViewId, fragment)
+                .commit()
+        }
     }
 
     private fun startAnimation(
@@ -207,10 +219,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun changeBackgroundToBlue(main: ConstraintLayout) {
-        main.setBackgroundColor(resources.getColor(R.color.light_blue))
+        main.setBackgroundColor(ContextCompat.getColor(this, R.color.light_blue))
     }
 
     private fun reverseBackgroundColor(main: ConstraintLayout) {
-        main.setBackgroundColor(resources.getColor(R.color.default_white_background))
+        main.setBackgroundColor(ContextCompat.getColor(this, R.color.default_white_background))
     }
 }
