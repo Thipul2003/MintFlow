@@ -7,6 +7,7 @@ import android.widget.ImageButton
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.mintflow.personal.R
@@ -28,6 +29,7 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        val main = findViewById<ConstraintLayout>(R.id.main)
         val homeNav = findViewById<TextView>(R.id.home_nav)
         val transactionNav = findViewById<TextView>(R.id.transaction_nav)
         val budgetNav = findViewById<TextView>(R.id.budget_nav)
@@ -90,22 +92,22 @@ class MainActivity : AppCompatActivity() {
 
         addBtn.setOnClickListener {
             if (toggle) {
-                startAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn)
+                startAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn, main)
                 toggle = false
             } else {
-                reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn)
+                reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn, main)
                 toggle = true
             }
         }
 
         addIncomeBtn.setOnClickListener {
-            reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn)
+            reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn, main)
         }
         addExpenseBtn.setOnClickListener {
-            reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn)
+            reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn, main)
         }
         transactionBtn.setOnClickListener {
-            reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn)
+            reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn, main)
         }
 
     }
@@ -135,25 +137,28 @@ class MainActivity : AppCompatActivity() {
         addBtn: ImageButton,
         addIncomeBtn: ImageButton,
         addExpenseBtn: ImageButton,
-        transactionBtn: ImageButton
+        transactionBtn: ImageButton,
+        main: ConstraintLayout
     ) {
         rotate45(addBtn)
         moveIncomeBtn(addIncomeBtn)
         moveExpenseBtn(addExpenseBtn)
         moveTransactionBtn(transactionBtn)
+        changeBackgroundToBlue(main)
     }
 
     private fun reverseAnimation(
         addBtn: ImageButton,
         addIncomeBtn: ImageButton,
         addExpenseBtn: ImageButton,
-        transactionBtn: ImageButton
+        transactionBtn: ImageButton,
+        main: ConstraintLayout
     ) {
         rotateBack(addBtn)
         moveBack(addIncomeBtn)
         moveBack(addExpenseBtn)
         moveBack(transactionBtn)
-
+        reverseBackgroundColor(main)
     }
 
     private fun rotate45(view: ImageButton) {
@@ -172,7 +177,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun moveIncomeBtn(view: ImageButton) {
         view.animate()
-            .translationX(130f)
+            .translationX(-130f)
             .translationY(-100f)
             .setDuration(300)
             .start()
@@ -180,7 +185,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun moveExpenseBtn(view: ImageButton) {
         view.animate()
-            .translationX(-130f)
+            .translationX(130f)
             .translationY(-100f)
             .setDuration(300)
             .start()
@@ -199,5 +204,13 @@ class MainActivity : AppCompatActivity() {
             .translationY(0f)
             .setDuration(300)
             .start()
+    }
+
+    private fun changeBackgroundToBlue(main: ConstraintLayout) {
+        main.setBackgroundColor(resources.getColor(R.color.light_blue))
+    }
+
+    private fun reverseBackgroundColor(main: ConstraintLayout) {
+        main.setBackgroundColor(resources.getColor(R.color.default_white_background))
     }
 }
