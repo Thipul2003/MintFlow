@@ -29,7 +29,17 @@
     <string name="text27">Buy some grocery</string>
     <string name="text28">10:00 AM</string>
     <string name="text29">- $120</string>
-    <string name="text30"></string>
+    <string name="text30">Add Income</string>
+    <string name="text31">TITLE</string>
+    <string name="text32">AMOUNT</string>
+    <string name="text33">CATEGORY</string>
+    <string name="text34">DATE</string>
+    <string name="text35">Continue</string>
+    <string name="text36"></string>
+    <string name="text37"></string>
+    <string name="text38"></string>
+    <string name="text39"></string>
+    <string name="text40"></string>
 
 
     <string name="btn_text1">Get Started</string>
@@ -49,6 +59,9 @@
     <string name="hint3">Name</string>
     <string name="hint4">Email</string>
     <string name="hint5">Password</string>
+    <string name="hint6">yyyy/mm/dd</string>
+    <string name="hint7">Enter title</string>
+    <string name="hint8">Enter amount</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

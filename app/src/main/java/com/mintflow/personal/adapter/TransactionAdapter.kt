@@ -1,6 +1,7 @@
 package com.mintflow.personal.adapter
 
 import android.content.Context
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -112,6 +113,14 @@ class TransactionAdapter(
             holder.image.backgroundTintList =
                 ContextCompat.getColorStateList(context, bgColorMap[transaction.category]!!)
             holder.image.setImageResource(iconMap[transaction.category]!!)
+        }
+
+        holder.card.setOnClickListener {
+//            val intent = Intent(this, TransactionDetailsActivity::class.java)
+//            context.startActivity(Intent(this, IncomeExpenseActivity::class.java))
+//            val intent = Intent(this, IncomeExpenseActivity::class.java)
+//            intent.putExtra("type", "Expense")
+//            startActivity(intent)
         }
 
     }
