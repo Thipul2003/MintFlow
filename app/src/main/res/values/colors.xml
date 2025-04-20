@@ -17,6 +17,7 @@
     <color name="red">#FD3C4A</color>
     <color name="default_white_background">#FDF9FCFF</color>
     <color name="grey">#666666</color>
+    <color name="dark_white">#A1FCFCFC</color>
 
     <color name="food_icon">#FFA500</color>
     <color name="food_bg">#FFE5B4</color>
