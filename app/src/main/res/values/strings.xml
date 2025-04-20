@@ -43,9 +43,9 @@ Let’s make one so you in control.</string>
     <string name="text40">Receive Alert</string>
     <string name="text41">Receive alert when it reaches some point.</string>
     <string name="text42">$</string>
-    <string name="text43"></string>
-    <string name="text44"></string>
-    <string name="text45"></string>
+    <string name="text43">You’ve exceed the limit!</string>
+    <string name="text44">Remaining $0</string>
+    <string name="text45">$1200 of $1000</string>
     <string name="text46"></string>
     <string name="text47"></string>
     <string name="text48"></string>
