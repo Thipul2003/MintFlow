@@ -5,6 +5,7 @@
     <color name="light_black">#222222</color>
     <color name="white">#FFFFFFFF</color>
     <color name="snow">#CFE5E3</color>
+    <color name="light_white">#F6F6F6</color>
     <color name="transparent">#00000000</color>
     <color name="translucent">#2FFFFFFF</color>
     <color name="light_grey">#69AEA9</color>
