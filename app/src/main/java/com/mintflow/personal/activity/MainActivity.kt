@@ -13,6 +13,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.mintflow.personal.R
+import com.mintflow.personal.data.PrefsHelper
 import com.mintflow.personal.fragment.BudgetFragment
 import com.mintflow.personal.fragment.HomeFragment
 import com.mintflow.personal.fragment.ProfileFragment
@@ -41,6 +42,8 @@ class MainActivity : AppCompatActivity() {
         val addExpenseBtn = findViewById<ImageButton>(R.id.expenseBtn)
         val transactionBtn = findViewById<ImageButton>(R.id.transactionBtn)
         val fragmentViewId = R.id.fragmentContainerView
+
+
 
         changeFragment(
             homeNav,

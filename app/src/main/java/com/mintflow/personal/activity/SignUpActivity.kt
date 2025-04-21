@@ -24,6 +24,11 @@ import com.mintflow.personal.model.Validations
 
 
 class SignUpActivity : AppCompatActivity() {
+    private lateinit var signupBtn: Button
+    private lateinit var editTextName: EditText
+    private lateinit var editTextEmail: EditText
+    private lateinit var editTextPassword: EditText
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -33,11 +38,11 @@ class SignUpActivity : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
-        val signupBtn = findViewById<Button>(R.id.signUpBtn)
+        signupBtn = findViewById(R.id.signUpBtn)
         val navigateToLoginBtn = findViewById<TextView>(R.id.navigateToLogin)
-        val editTextName = findViewById<EditText>(R.id.editTextName)
-        val editTextEmail = findViewById<EditText>(R.id.editTextEmail)
-        val editTextPassword = findViewById<EditText>(R.id.editTextPassword)
+        editTextName = findViewById(R.id.editTextName)
+        editTextEmail = findViewById(R.id.editTextEmail)
+        editTextPassword = findViewById(R.id.editTextPassword)
         val termsAndConditions = findViewById<MaterialCheckBox>(R.id.radioButton1)
 
         navigateToLoginBtn.paintFlags = navigateToLoginBtn.paintFlags or Paint.UNDERLINE_TEXT_FLAG
@@ -56,11 +61,11 @@ class SignUpActivity : AppCompatActivity() {
                 displayToast("Please enter your password", editTextPassword)
             } else if (!Validations().isPasswordValid(editTextPassword.text.toString())) {
                 displayToast(
-                    "Minimum eight characters,\\n\" +\n" +
-                            "                        \"at least one uppercase letter, \\n\" +\n" +
-                            "                        \"one lowercase letter, \\n\" +\n" +
-                            "                        \"one number \\n\" +\n" +
-                            "                        \"and one special character", editTextPassword
+                    "Minimum eight characters,\n" +
+                            "at least one uppercase letter, \n" +
+                            "one lowercase letter, \n" +
+                            "one number \n" +
+                            "and one special character", editTextPassword
                 )
 
             } else if (!termsAndConditions.isChecked) {
@@ -68,10 +73,12 @@ class SignUpActivity : AppCompatActivity() {
                 Toast.makeText(this, "Please accept the terms and conditions", Toast.LENGTH_SHORT)
                     .show()
             } else {
+                val json = PrefsHelper.getUser(this)
 
-                if (PrefsHelper.getUser(this) != null) {
+                if (json != null) {
                     Toast.makeText(this, "User Already Signed Up! Log In", Toast.LENGTH_SHORT)
                         .show()
+                    navigateToLogin()
                 } else {
                     val user = User(
                         editTextName.text.toString(),
@@ -83,8 +90,8 @@ class SignUpActivity : AppCompatActivity() {
 
                     Toast.makeText(this, "Sign up successful", Toast.LENGTH_SHORT)
                         .show()
-                    startActivity(Intent(this, LogInActivity::class.java))
-                    finish()
+                    resetText()
+                    navigateToLogin()
                 }
 
             }
@@ -104,5 +111,16 @@ class SignUpActivity : AppCompatActivity() {
 
     private fun storeUserPref(userJson: String) {
         PrefsHelper.saveUser(this, userJson)
+    }
+
+    private fun resetText() {
+        editTextName.text.clear()
+        editTextEmail.text.clear()
+        editTextPassword.text.clear()
+    }
+
+    private fun navigateToLogin() {
+        startActivity(Intent(this, LogInActivity::class.java))
+        finish()
     }
 }

@@ -39,4 +39,10 @@ object PrefsHelper {
         return prefs.getString(USER, null)
     }
 
+    fun removeUser(context: Context) {
+        val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+        prefs.edit().remove(USER).apply()
+
+    }
+
 }
