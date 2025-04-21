@@ -13,6 +13,9 @@
         android:theme="@style/Theme.MintFlow"
         tools:targetApi="31">
         <activity
+            android:name=".activity.CurrencyActivity"
+            android:exported="false" />
+        <activity
             android:name=".activity.SettingsActivity"
             android:exported="false" />
         <activity

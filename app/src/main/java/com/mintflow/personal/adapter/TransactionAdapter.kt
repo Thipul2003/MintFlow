@@ -1,5 +1,6 @@
 package com.mintflow.personal.adapter
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.view.LayoutInflater
@@ -14,6 +15,7 @@ import com.mintflow.personal.R
 import com.mintflow.personal.activity.TransactionDetailsActivity
 import com.mintflow.personal.model.Transaction
 import java.text.SimpleDateFormat
+import java.util.Locale
 
 class TransactionAdapter(
     private val transactions: List<Transaction>,
@@ -85,12 +87,13 @@ class TransactionAdapter(
         return TransactionVH(view)
     }
 
+    @SuppressLint("SetTextI18n")
     override fun onBindViewHolder(holder: TransactionVH, position: Int) {
         val transaction = transactions[position]
 
         val date = transaction.date
         val price = "$" + transaction.price.toString()
-        val formatter = SimpleDateFormat("hh:mm a") // or "HH:mm" for 24hr format
+        val formatter = SimpleDateFormat("hh:mm a", Locale.ENGLISH) // or "HH:mm" for 24hr format
         val stringDate = formatter.format(date)
 
         holder.title.text = transaction.title
@@ -99,10 +102,10 @@ class TransactionAdapter(
 
         if (transaction.type == "Expense") {
             holder.price.setTextColor(ContextCompat.getColor(context, R.color.red))
-            holder.price.text = "- " + price
+            holder.price.text = "- $price"
         } else if (transaction.type == "Income") {
             holder.price.setTextColor(ContextCompat.getColor(context, R.color.green))
-            holder.price.text = "+ " + price
+            holder.price.text = "+ $price"
         }
 
         if (iconMap.containsKey(transaction.category)) {
