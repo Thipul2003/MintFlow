@@ -8,5 +8,5 @@ data class Transaction(
     val category: String,
     val price: Double,
     val date: Date,
-    val type: String
+    var type: String
 )

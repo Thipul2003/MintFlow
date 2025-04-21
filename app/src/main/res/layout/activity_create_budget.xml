@@ -23,7 +23,7 @@
             android:layout_height="match_parent">
 
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/createBudgetBtn2"
+                android:id="@+id/addBudgetBtn"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="15dp"
@@ -65,7 +65,7 @@
                 android:textColor="@color/light_black"
                 android:textColorLink="@color/primary"
                 android:textSize="16sp"
-                app:layout_constraintBottom_toTopOf="@+id/createBudgetBtn2"
+                app:layout_constraintBottom_toTopOf="@+id/addBudgetBtn"
                 app:layout_constraintEnd_toEndOf="@+id/spinner4"
                 app:layout_constraintStart_toStartOf="@+id/spinner4"
                 app:thumbTint="@color/switch_thumb_color"

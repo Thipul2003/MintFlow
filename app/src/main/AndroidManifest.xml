@@ -13,10 +13,10 @@
         android:theme="@style/Theme.MintFlow"
         tools:targetApi="31">
         <activity
-            android:name=".activity.CreateBudgetActivity"
+            android:name=".activity.TransactionDetailsActivity"
             android:exported="false" />
         <activity
-            android:name=".activity.TransactionDetailsActivity"
+            android:name=".activity.CreateBudgetActivity"
             android:exported="false" />
         <activity
             android:name=".activity.IncomeExpenseActivity"

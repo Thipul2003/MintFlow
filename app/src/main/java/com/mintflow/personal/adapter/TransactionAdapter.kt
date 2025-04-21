@@ -9,7 +9,9 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
+import com.google.gson.Gson
 import com.mintflow.personal.R
+import com.mintflow.personal.activity.TransactionDetailsActivity
 import com.mintflow.personal.model.Transaction
 import java.text.SimpleDateFormat
 
@@ -116,11 +118,11 @@ class TransactionAdapter(
         }
 
         holder.card.setOnClickListener {
-//            val intent = Intent(this, TransactionDetailsActivity::class.java)
-//            context.startActivity(Intent(this, IncomeExpenseActivity::class.java))
-//            val intent = Intent(this, IncomeExpenseActivity::class.java)
-//            intent.putExtra("type", "Expense")
-//            startActivity(intent)
+            val intent = Intent(context, TransactionDetailsActivity::class.java)
+            val gson = Gson()
+            val transactionJson = gson.toJson(transaction)
+            intent.putExtra("transaction", transactionJson)
+            ContextCompat.startActivity(context, intent, null)
         }
 
     }

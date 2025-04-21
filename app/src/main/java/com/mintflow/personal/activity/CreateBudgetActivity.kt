@@ -1,8 +1,6 @@
 package com.mintflow.personal.activity
 
 import android.os.Bundle
-import android.text.Editable
-import android.text.TextWatcher
 import android.widget.EditText
 import android.widget.Spinner
 import android.widget.TextView
@@ -12,9 +10,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.mintflow.personal.R
 import com.mintflow.personal.adapter.CategoryAdapter
+import com.mintflow.personal.listener.AmountListener
 import com.mintflow.personal.model.Category
-import java.text.NumberFormat
-import java.util.Locale
 
 class CreateBudgetActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,36 +44,6 @@ class CreateBudgetActivity : AppCompatActivity() {
             finish()
         }
 
-        budgetEditText.addTextChangedListener(object : TextWatcher {
-            private var current = ""
-
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
-
-            override fun afterTextChanged(s: Editable?) {
-                if (s.toString() != current) {
-                    budgetEditText.removeTextChangedListener(this)
-
-                    val cleanString = s.toString().replace(",", "")
-                    if (cleanString.isNotEmpty()) {
-                        try {
-                            val formatted = NumberFormat.getNumberInstance(Locale.US)
-                                .format(cleanString.toLong())
-
-                            current = formatted
-                            budgetEditText.setText(formatted)
-                            budgetEditText.setSelection(formatted.length)
-                        } catch (e: Exception) {
-                            e.printStackTrace()
-                        }
-                    }
-
-                    budgetEditText.addTextChangedListener(this)
-                }
-            }
-        })
-
-
+        AmountListener().divide(budgetEditText)
     }
 }

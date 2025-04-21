@@ -53,12 +53,12 @@ Let’s make one so you in control.</string>
     <string name="text50">Export Data</string>
     <string name="text51">Restore Data</string>
     <string name="text52">Logout</string>
-    <string name="text53"></string>
-    <string name="text54"></string>
-    <string name="text55"></string>
-    <string name="text56"></string>
-    <string name="text57"></string>
-    <string name="text58"></string>
+    <string name="text53">Detail Transaction</string>
+    <string name="text54">Saturday 4 June 2021 16:20</string>
+    <string name="text55">Type</string>
+    <string name="text56">Category</string>
+    <string name="text57">Expense</string>
+    <string name="text58">Edit</string>
     <string name="text59"></string>
     <string name="text60"></string>
 

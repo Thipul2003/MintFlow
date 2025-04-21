@@ -26,11 +26,11 @@ class HomeFragment : Fragment() {
 
         val transaction: MutableList<Transaction> = mutableListOf()
 
-        transaction.add(Transaction("1", "Buy some grocery", "Shopping", 90.0, Date(),"Income"))
-        transaction.add(Transaction("2", "Buy some grocery", "Entertainment", 190.0, Date(),"Income"))
-        transaction.add(Transaction("3", "Buy some grocery", "Food", 790.0, Date(),"Expense"))
-        transaction.add(Transaction("4", "Buy some grocery", "Subscription", 90.0, Date(),"Income"))
-        transaction.add(Transaction("5", "Buy some grocery", "Salary", 10000.0, Date(),"Expense"))
+        transaction.add(Transaction("1", "Buy some grocery", "Shopping", 90.0, Date(),"Expense"))
+        transaction.add(Transaction("2", "Movies", "Entertainment", 190.0, Date(),"Expense"))
+        transaction.add(Transaction("3", "Pizza", "Food", 790.0, Date(),"Expense"))
+        transaction.add(Transaction("4", "Netflix", "Subscription", 90.0, Date(),"Expense"))
+        transaction.add(Transaction("5", "Salary from Youtube", "Salary", 10000.0, Date(),"Income"))
         val statusAdapter = TransactionAdapter(transaction, context)
 
         val manager1 = LinearLayoutManager(context, RecyclerView.VERTICAL, false)
