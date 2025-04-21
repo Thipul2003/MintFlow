@@ -59,8 +59,18 @@ Let’s make one so you in control.</string>
     <string name="text56">Category</string>
     <string name="text57">Expense</string>
     <string name="text58">Edit</string>
-    <string name="text59"></string>
-    <string name="text60"></string>
+    <string name="text59">Currency</string>
+    <string name="text60">USD</string>
+    <string name="text61">Theme</string>
+    <string name="text62">Dark</string>
+    <string name="text63">Light</string>
+    <string name="text64">Default</string>
+    <string name="text65"></string>
+    <string name="text66"></string>
+    <string name="text67"></string>
+    <string name="text68"></string>
+    <string name="text69"></string>
+    <string name="text70"></string>
 
 
     <string name="btn_text1">Get Started</string>
