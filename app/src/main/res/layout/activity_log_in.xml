@@ -87,6 +87,7 @@
                         app:layout_constraintTop_toBottomOf="@+id/textView1">
 
                         <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/editTextEmail2"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:drawableStart="@drawable/email"
@@ -111,6 +112,7 @@
                         app:layout_constraintTop_toBottomOf="@+id/textInputLayout">
 
                         <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/editTextPassword2"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:drawableStart="@drawable/lock_solid"

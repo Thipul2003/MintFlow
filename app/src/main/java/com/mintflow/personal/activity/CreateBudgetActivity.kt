@@ -8,10 +8,13 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.gson.Gson
 import com.mintflow.personal.R
 import com.mintflow.personal.adapter.CategoryAdapter
+import com.mintflow.personal.data.PrefsHelper
 import com.mintflow.personal.listener.AmountListener
 import com.mintflow.personal.model.Category
+import com.mintflow.personal.model.User
 
 class CreateBudgetActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -28,6 +31,8 @@ class CreateBudgetActivity : AppCompatActivity() {
         val currency = findViewById<TextView>(R.id.textView39)
         val budgetEditText = findViewById<EditText>(R.id.editTextBudget)
         val spinner = findViewById<Spinner>(R.id.spinner4)
+
+        currency.text = PrefsHelper.getSelectedCountrySymbol(this)
 
         val categoryList: MutableList<Category> = mutableListOf()
 

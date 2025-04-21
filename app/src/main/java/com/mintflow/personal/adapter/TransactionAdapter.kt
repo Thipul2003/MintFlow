@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.gson.Gson
 import com.mintflow.personal.R
 import com.mintflow.personal.activity.TransactionDetailsActivity
+import com.mintflow.personal.data.PrefsHelper
 import com.mintflow.personal.model.Transaction
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -91,14 +92,16 @@ class TransactionAdapter(
     override fun onBindViewHolder(holder: TransactionVH, position: Int) {
         val transaction = transactions[position]
 
+        val symbol = PrefsHelper.getSelectedCountrySymbol(context)
         val date = transaction.date
-        val price = "$" + transaction.price.toString()
+        val price = symbol + transaction.price.toString()
         val formatter = SimpleDateFormat("hh:mm a", Locale.ENGLISH) // or "HH:mm" for 24hr format
         val stringDate = formatter.format(date)
 
         holder.title.text = transaction.title
         holder.category.text = transaction.category
         holder.time.text = stringDate
+
 
         if (transaction.type == "Expense") {
             holder.price.setTextColor(ContextCompat.getColor(context, R.color.red))
