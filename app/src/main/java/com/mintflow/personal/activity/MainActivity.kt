@@ -110,6 +110,7 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this, IncomeExpenseActivity::class.java)
             intent.putExtra("type", "Income")
             startActivity(intent)
+            finish()
 
         }
         addExpenseBtn.setOnClickListener {
@@ -117,6 +118,7 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this, IncomeExpenseActivity::class.java)
             intent.putExtra("type", "Expense")
             startActivity(intent)
+            finish()
         }
         transactionBtn.setOnClickListener {
             reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn, main)

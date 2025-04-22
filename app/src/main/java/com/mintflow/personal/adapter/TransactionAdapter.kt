@@ -1,6 +1,7 @@
 package com.mintflow.personal.adapter
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.view.LayoutInflater
@@ -129,6 +130,10 @@ class TransactionAdapter(
             val transactionJson = gson.toJson(transaction)
             intent.putExtra("transaction", transactionJson)
             ContextCompat.startActivity(context, intent, null)
+            if (context is Activity) {
+                context.finish()
+            }
+
         }
 
     }

@@ -1,5 +1,6 @@
 package com.mintflow.personal.activity
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.EditText
 import android.widget.Spinner
@@ -14,6 +15,7 @@ import com.google.android.material.button.MaterialButton
 import com.google.gson.Gson
 import com.mintflow.personal.R
 import com.mintflow.personal.adapter.CategoryAdapter
+import com.mintflow.personal.data.PrefsHelper
 import com.mintflow.personal.listener.AmountListener
 import com.mintflow.personal.model.Category
 import com.mintflow.personal.model.Transaction
@@ -49,7 +51,7 @@ class TransactionDetailsActivity : AppCompatActivity() {
         AmountListener().divide(amount)
         dateTime.text =
             SimpleDateFormat("EEEE d MMMM yyyy hh:mm a", Locale.ENGLISH).format(transaction.date)
-        currency.text = "$"
+        currency.text = PrefsHelper.getSelectedCountrySymbol(this)
         title.setText(transaction.title)
         type.text = transaction.type
         category.text = transaction.category
@@ -70,6 +72,8 @@ class TransactionDetailsActivity : AppCompatActivity() {
         categoryList.add(Category("Food"))
         spinner.adapter = CategoryAdapter(this, R.layout.category_view_item, categoryList)
         backBtn.setOnClickListener {
+            val i = Intent(this, MainActivity::class.java)
+            startActivity(i)
             finish()
         }
 

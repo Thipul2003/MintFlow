@@ -90,7 +90,7 @@ Let’s make one so you in control.</string>
     <string name="hint3">Name</string>
     <string name="hint4">Email</string>
     <string name="hint5">Password</string>
-    <string name="hint6">yyyy/mm/dd</string>
+    <string name="hint6">dd/mm/yyyy</string>
     <string name="hint7">Enter title</string>
     <string name="hint8">Enter amount</string>
     <!-- TODO: Remove or change this placeholder text -->

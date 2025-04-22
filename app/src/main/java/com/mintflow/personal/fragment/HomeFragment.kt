@@ -50,13 +50,40 @@ class HomeFragment : Fragment() {
 
         name.text = user.fullName
 
-        val transaction: MutableList<Transaction> = mutableListOf()
+        val transactions: MutableList<Transaction> = mutableListOf()
 
-        transaction.add(Transaction("1", "Buy some grocery", "Shopping", 90.0, Date(), "Expense"))
-        transaction.add(Transaction("2", "Movies", "Entertainment", 190.0, Date(), "Expense"))
-        transaction.add(Transaction("3", "Pizza", "Food", 790.0, Date(), "Expense"))
-        transaction.add(Transaction("4", "Netflix", "Subscription", 90.0, Date(), "Expense"))
-        transaction.add(
+        transactions.add(
+            Transaction(
+                "1",
+                "Buy some grocery",
+                "Shopping",
+                90.0,
+                Date(),
+                "Expense"
+            )
+        )
+        transactions.add(
+            Transaction(
+                "2",
+                "Movies",
+                "Entertainment",
+                190.0,
+                Date(),
+                "Expense"
+            )
+        )
+        transactions.add(Transaction("3", "Pizza", "Food", 790.0, Date(), "Expense"))
+        transactions.add(
+            Transaction(
+                "4",
+                "Netflix",
+                "Subscription",
+                90.0,
+                Date(),
+                "Expense"
+            )
+        )
+        transactions.add(
             Transaction(
                 "5",
                 "Salary from Youtube",
@@ -66,11 +93,12 @@ class HomeFragment : Fragment() {
                 "Income"
             )
         )
-        val statusAdapter = TransactionAdapter(transaction, context)
+        val transaction = PrefsHelper.loadTransactions(context)
+        val transactionAdapter = TransactionAdapter(transaction, context)
 
         val manager1 = LinearLayoutManager(context, RecyclerView.VERTICAL, false)
         recyclerView.layoutManager = manager1
-        recyclerView.adapter = statusAdapter
+        recyclerView.adapter = transactionAdapter
 
         return view
     }
