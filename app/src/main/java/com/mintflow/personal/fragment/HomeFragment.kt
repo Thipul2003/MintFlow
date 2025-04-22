@@ -38,63 +38,42 @@ class HomeFragment : Fragment() {
         val currency = PrefsHelper.getSelectedCountrySymbol(context)
         val user = Gson().fromJson(userJson, User::class.java)
 
-        val calendar = Calendar.getInstance()
-        val hour = calendar.get(Calendar.HOUR_OF_DAY)
+        val currentCalendar = Calendar.getInstance()
+        val hour = currentCalendar.get(Calendar.HOUR_OF_DAY)
         val period = getTimePeriod(hour)
-        welcomeText.text = "Good $period,"
-        balanceText.text = currency + " 2548.00"
-        incomeText.text = currency + " 1840.00"
-        expenseText.text = currency + " 284.00"
 
+        val currentYear = currentCalendar.get(Calendar.YEAR)
+        val currentMonth = currentCalendar.get(Calendar.MONTH)
 
+        val transactions = PrefsHelper.loadTransactions(context)
+        val monthlyTransactions = mutableListOf<Transaction>()
+        var totalIncome = 0.0
+        var totalExpense = 0.0
+
+        for (transaction in transactions) {
+            val transactionCalendar = Calendar.getInstance()
+            transactionCalendar.time = transaction.date
+
+            val transYear = transactionCalendar.get(Calendar.YEAR)
+            val transMonth = transactionCalendar.get(Calendar.MONTH)
+
+            if (transYear == currentYear && transMonth == currentMonth) {
+                monthlyTransactions.add(transaction)
+                if (transaction.type == "Income") {
+                    totalIncome += transaction.price
+                } else if (transaction.type == "Expense") {
+                    totalExpense += transaction.price
+                }
+            }
+        }
 
         name.text = user.fullName
+        welcomeText.text = "Good $period,"
+        balanceText.text = currency + " " + (totalIncome - totalExpense).toString()
+        incomeText.text = currency + " " + totalIncome.toString()
+        expenseText.text = currency + " " + totalExpense.toString()
 
-        val transactions: MutableList<Transaction> = mutableListOf()
-
-        transactions.add(
-            Transaction(
-                "1",
-                "Buy some grocery",
-                "Shopping",
-                90.0,
-                Date(),
-                "Expense"
-            )
-        )
-        transactions.add(
-            Transaction(
-                "2",
-                "Movies",
-                "Entertainment",
-                190.0,
-                Date(),
-                "Expense"
-            )
-        )
-        transactions.add(Transaction("3", "Pizza", "Food", 790.0, Date(), "Expense"))
-        transactions.add(
-            Transaction(
-                "4",
-                "Netflix",
-                "Subscription",
-                90.0,
-                Date(),
-                "Expense"
-            )
-        )
-        transactions.add(
-            Transaction(
-                "5",
-                "Salary from Youtube",
-                "Salary",
-                10000.0,
-                Date(),
-                "Income"
-            )
-        )
-        val transaction = PrefsHelper.loadTransactions(context)
-        val transactionAdapter = TransactionAdapter(transaction, context)
+        val transactionAdapter = TransactionAdapter(monthlyTransactions, context)
 
         val manager1 = LinearLayoutManager(context, RecyclerView.VERTICAL, false)
         recyclerView.layoutManager = manager1
