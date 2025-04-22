@@ -12,12 +12,6 @@ class Validations {
             Regex("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$")
         return passwordRegex.matches(password)
     }
-    public fun isDateValid(date: String): Boolean {
-        val dateRegex =
-            Regex("^\\d{2}/\\d{2}/\\d{4} \\d{2}:\\d{2} (AM|PM|am|pm)$\n")
-        return dateRegex.matches(date)
-    }
-
     public fun isSpaceInBetween(text: String): Boolean {
         return text.contains(" ")
     }

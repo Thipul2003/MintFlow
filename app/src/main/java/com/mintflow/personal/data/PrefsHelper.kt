@@ -4,6 +4,7 @@ import android.content.Context
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.mintflow.personal.model.Transaction
+import androidx.core.content.edit
 
 object PrefsHelper {
     private const val PREF_NAME = "mint_flow_prefs"
@@ -13,26 +14,26 @@ object PrefsHelper {
 
     fun saveUser(context: Context, user: String) {
         val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-        prefs.edit().putString(USER, user).apply()
+        prefs.edit() { putString(USER, user) }
     }
 
     fun saveSelectedCountry(context: Context, countryCode: String) {
         val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-        prefs.edit().putString(SELECTED_COUNTRY, countryCode).apply()
+        prefs.edit() { putString(SELECTED_COUNTRY, countryCode) }
     }
 
     fun saveSelectedCountrySymbol(context: Context, countrySymbol: String) {
         val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-        prefs.edit().putString(SELECTED_COUNTRY_SYMBOL, countrySymbol).apply()
+        prefs.edit() { putString(SELECTED_COUNTRY_SYMBOL, countrySymbol) }
     }
 
     fun saveTransactions(context: Context, transactionList: List<Transaction>) {
         val sharedPreferences = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-        val editor = sharedPreferences.edit()
-        val gson = Gson()
-        val json = gson.toJson(transactionList)
-        editor.putString("transactions", json)
-        editor.apply()
+        sharedPreferences.edit() {
+            val gson = Gson()
+            val json = gson.toJson(transactionList)
+            putString("transactions", json)
+        }
     }
 
     fun updateTransaction(context: Context, updatedTxn: Transaction) {
@@ -71,7 +72,7 @@ object PrefsHelper {
 
     fun removeUser(context: Context) {
         val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-        prefs.edit().remove(USER).apply()
+        prefs.edit() { remove(USER) }
     }
 
 }
