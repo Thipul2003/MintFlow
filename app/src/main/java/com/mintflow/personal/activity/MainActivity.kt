@@ -42,17 +42,30 @@ class MainActivity : AppCompatActivity() {
         val addExpenseBtn = findViewById<ImageButton>(R.id.expenseBtn)
         val transactionBtn = findViewById<ImageButton>(R.id.transactionBtn)
         val fragmentViewId = R.id.fragmentContainerView
+        val intent = intent
+        val from = intent.getStringExtra("from")
 
-
-
-        changeFragment(
-            homeNav,
-            transactionNav,
-            budgetNav,
-            profileNav,
-            HomeFragment(),
-            fragmentViewId
-        )
+        if (from != null) {
+            if (from == "createBudget") {
+                changeFragment(
+                    budgetNav,
+                    transactionNav,
+                    homeNav,
+                    profileNav,
+                    BudgetFragment(),
+                    fragmentViewId
+                )
+            }
+        }else{
+            changeFragment(
+                homeNav,
+                transactionNav,
+                budgetNav,
+                profileNav,
+                HomeFragment(),
+                fragmentViewId
+            )
+        }
 
         homeNav.setOnClickListener {
             changeFragment(
@@ -107,17 +120,17 @@ class MainActivity : AppCompatActivity() {
 
         addIncomeBtn.setOnClickListener {
             reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn, main)
-            val intent = Intent(this, IncomeExpenseActivity::class.java)
-            intent.putExtra("type", "Income")
-            startActivity(intent)
+            val i = Intent(this, IncomeExpenseActivity::class.java)
+            i.putExtra("type", "Income")
+            startActivity(i)
             finish()
 
         }
         addExpenseBtn.setOnClickListener {
             reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn, main)
-            val intent = Intent(this, IncomeExpenseActivity::class.java)
-            intent.putExtra("type", "Expense")
-            startActivity(intent)
+            val ii = Intent(this, IncomeExpenseActivity::class.java)
+            ii.putExtra("type", "Expense")
+            startActivity(ii)
             finish()
         }
         transactionBtn.setOnClickListener {
