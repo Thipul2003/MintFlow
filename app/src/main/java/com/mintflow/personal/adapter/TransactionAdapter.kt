@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.gson.Gson
 import com.mintflow.personal.R
 import com.mintflow.personal.activity.TransactionDetailsActivity
+import com.mintflow.personal.data.CategoryMap
 import com.mintflow.personal.data.PrefsHelper
 import com.mintflow.personal.model.Transaction
 import java.text.SimpleDateFormat
@@ -25,62 +26,10 @@ class TransactionAdapter(
 ) :
     RecyclerView.Adapter<TransactionAdapter.TransactionVH>() {
 
-    private val iconMap = HashMap<String, Int>()
-    private val iconColorMap = HashMap<String, Int>()
-    private val bgColorMap = HashMap<String, Int>()
-
-    init {
-        iconMap["Food"] = R.drawable.food
-        iconMap["Transport"] = R.drawable.transport
-        iconMap["Bills"] = R.drawable.bills
-        iconMap["Entertainment"] = R.drawable.entertainment
-        iconMap["Housing"] = R.drawable.housing
-        iconMap["Shopping"] = R.drawable.shopping
-        iconMap["Health"] = R.drawable.personal_care
-        iconMap["Education"] = R.drawable.education
-        iconMap["Personal Care"] = R.drawable.health
-        iconMap["Salary"] = R.drawable.sallary
-        iconMap["Savings"] = R.drawable.savings
-        iconMap["Travel"] = R.drawable.travel
-        iconMap["Gifts"] = R.drawable.gifts
-        iconMap["Pets"] = R.drawable.pets
-        iconMap["Debt Payment"] = R.drawable.debt
-        iconMap["Subscription"] = R.drawable.subscription
-
-        iconColorMap["Food"] = R.color.food_icon
-        iconColorMap["Transport"] = R.color.transport_icon
-        iconColorMap["Bills"] = R.color.bills_icon
-        iconColorMap["Entertainment"] = R.color.enter_icon
-        iconColorMap["Housing"] = R.color.house_icon
-        iconColorMap["Shopping"] = R.color.shopping_icon
-        iconColorMap["Health"] = R.color.health_icon
-        iconColorMap["Education"] = R.color.education_icon
-        iconColorMap["Personal Care"] = R.color.personal_icon
-        iconColorMap["Salary"] = R.color.work_icon
-        iconColorMap["Savings"] = R.color.savings_icon
-        iconColorMap["Travel"] = R.color.travel_icon
-        iconColorMap["Gifts"] = R.color.gift_icon
-        iconColorMap["Pets"] = R.color.pets_icon
-        iconColorMap["Debt Payment"] = R.color.debt_icon
-        iconColorMap["Subscription"] = R.color.subscription_icon
-
-        bgColorMap["Food"] = R.color.food_bg
-        bgColorMap["Transport"] = R.color.transport_bg
-        bgColorMap["Bills"] = R.color.bills_bg
-        bgColorMap["Entertainment"] = R.color.enter_bg
-        bgColorMap["Housing"] = R.color.house_bg
-        bgColorMap["Shopping"] = R.color.shopping_bg
-        bgColorMap["Health"] = R.color.health_bg
-        bgColorMap["Education"] = R.color.education_bg
-        bgColorMap["Personal Care"] = R.color.personal_bg
-        bgColorMap["Salary"] = R.color.work_bg
-        bgColorMap["Savings"] = R.color.savings_bg
-        bgColorMap["Travel"] = R.color.travel_bg
-        bgColorMap["Gifts"] = R.color.gift_bg
-        bgColorMap["Pets"] = R.color.pets_bg
-        bgColorMap["Debt Payment"] = R.color.debt_bg
-        bgColorMap["Subscription"] = R.color.subscription_bg
-    }
+    private val categoryMap = CategoryMap()
+    private val iconMap = categoryMap.getIconMap()
+    private val iconColorMap = categoryMap.getIconColorMap()
+    private val bgColorMap = categoryMap.getBgColorMap()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TransactionVH {
         val view =

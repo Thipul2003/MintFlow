@@ -17,6 +17,7 @@ import com.mintflow.personal.R
 import com.mintflow.personal.data.PrefsHelper
 import com.mintflow.personal.model.Budget
 import androidx.core.graphics.toColorInt
+import com.mintflow.personal.data.CategoryMap
 
 class BudgetAdapter(
     private val budgetCategories: List<Budget>,
@@ -24,27 +25,7 @@ class BudgetAdapter(
 ) :
     RecyclerView.Adapter<BudgetAdapter.BudgetVH>() {
 
-    private val iconColorMap = HashMap<String, Int>()
-
-    init {
-        iconColorMap["Food"] = R.color.food_icon
-        iconColorMap["Transport"] = R.color.transport_icon
-        iconColorMap["Bills"] = R.color.bills_icon
-        iconColorMap["Entertainment"] = R.color.enter_icon
-        iconColorMap["Housing"] = R.color.house_icon
-        iconColorMap["Shopping"] = R.color.shopping_icon
-        iconColorMap["Health"] = R.color.health_icon
-        iconColorMap["Education"] = R.color.education_icon
-        iconColorMap["Personal Care"] = R.color.personal_icon
-        iconColorMap["Salary"] = R.color.work_icon
-        iconColorMap["Savings"] = R.color.savings_icon
-        iconColorMap["Travel"] = R.color.travel_icon
-        iconColorMap["Gifts"] = R.color.gift_icon
-        iconColorMap["Pets"] = R.color.pets_icon
-        iconColorMap["Debt Payment"] = R.color.debt_icon
-        iconColorMap["Subscription"] = R.color.subscription_icon
-
-    }
+    private val iconColorMap = CategoryMap().getIconColorMap()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BudgetVH {
         val view =
