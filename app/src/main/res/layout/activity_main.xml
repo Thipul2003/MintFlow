@@ -77,7 +77,7 @@
         app:layout_constraintEnd_toEndOf="@+id/addBtn"
         app:layout_constraintStart_toStartOf="@+id/addBtn"
         app:layout_constraintTop_toTopOf="@+id/addBtn"
-        app:srcCompat="@drawable/currency_exchange" />
+        app:srcCompat="@drawable/chart_pipe" />
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/constraintLayout"
@@ -93,7 +93,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="50dp"
-            android:drawableStart="@drawable/chart_pipe"
+            android:drawableStart="@drawable/currency_exchange"
             android:drawableTint="@color/light_grey"
             android:padding="10dp"
             android:scaleType="center"
