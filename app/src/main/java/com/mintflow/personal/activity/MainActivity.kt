@@ -13,7 +13,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.mintflow.personal.R
-import com.mintflow.personal.data.PrefsHelper
 import com.mintflow.personal.fragment.BudgetFragment
 import com.mintflow.personal.fragment.HomeFragment
 import com.mintflow.personal.fragment.ProfileFragment
@@ -56,7 +55,7 @@ class MainActivity : AppCompatActivity() {
                     fragmentViewId
                 )
             }
-        }else{
+        } else {
             changeFragment(
                 homeNav,
                 transactionNav,
