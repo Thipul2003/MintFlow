@@ -4,6 +4,8 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.widget.ImageButton
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
@@ -39,7 +41,7 @@ class MainActivity : AppCompatActivity() {
         val addBtn = findViewById<ImageButton>(R.id.addBtn)
         val addIncomeBtn = findViewById<ImageButton>(R.id.incomeBtn)
         val addExpenseBtn = findViewById<ImageButton>(R.id.expenseBtn)
-        val transactionBtn = findViewById<ImageButton>(R.id.transactionBtn)
+        val summaryBtn = findViewById<ImageButton>(R.id.transactionBtn)
         val fragmentViewId = R.id.fragmentContainerView
         val intent = intent
         val from = intent.getStringExtra("from")
@@ -109,31 +111,40 @@ class MainActivity : AppCompatActivity() {
 
         addBtn.setOnClickListener {
             if (toggle) {
-                startAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn, main)
+                startAnimation(addBtn, addIncomeBtn, addExpenseBtn, summaryBtn, main)
                 toggle = false
             } else {
-                reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn, main)
+                reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, summaryBtn, main)
                 toggle = true
             }
         }
 
         addIncomeBtn.setOnClickListener {
-            reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn, main)
+            reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, summaryBtn, main)
             val i = Intent(this, IncomeExpenseActivity::class.java)
             i.putExtra("type", "Income")
-            startActivity(i)
-            finish()
+            Handler(Looper.getMainLooper()).postDelayed({
+                startActivity(i)
+                finish()
+            }, 230)
 
         }
         addExpenseBtn.setOnClickListener {
-            reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn, main)
+            reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, summaryBtn, main)
             val ii = Intent(this, IncomeExpenseActivity::class.java)
             ii.putExtra("type", "Expense")
-            startActivity(ii)
-            finish()
+
+            Handler(Looper.getMainLooper()).postDelayed({
+                startActivity(ii)
+                finish()
+            }, 230)
         }
-        transactionBtn.setOnClickListener {
-            reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, transactionBtn, main)
+        summaryBtn.setOnClickListener {
+            reverseAnimation(addBtn, addIncomeBtn, addExpenseBtn, summaryBtn, main)
+            val i = Intent(this, SummaryActivity::class.java)
+            Handler(Looper.getMainLooper()).postDelayed({
+                startActivity(i)
+            }, 220)
         }
 
     }

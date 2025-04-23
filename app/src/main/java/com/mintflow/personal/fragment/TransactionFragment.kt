@@ -1,6 +1,7 @@
 package com.mintflow.personal.fragment
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
@@ -13,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.mintflow.personal.R
+import com.mintflow.personal.activity.SummaryActivity
 import com.mintflow.personal.adapter.CategoryAdapter
 import com.mintflow.personal.adapter.TransactionAdapter
 import com.mintflow.personal.data.PrefsHelper
@@ -34,13 +36,8 @@ class TransactionFragment : Fragment() {
         recyclerView = view.findViewById(R.id.recyclerView4)
         val summaryBtn = view.findViewById<MaterialButton>(R.id.button2)
         context = requireContext()
-        val categoryList: MutableList<Category> = mutableListOf()
+        val categoryList = PrefsHelper.loadCategories(context)
 
-        categoryList.add(Category("Select Category"))
-        categoryList.add(Category("Shopping"))
-        categoryList.add(Category("Bills"))
-        categoryList.add(Category("Entertainment"))
-        categoryList.add(Category("Food"))
         spinner.adapter = CategoryAdapter(context, R.layout.category_view_item, categoryList)
         spinner.setSelection(0)
         spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
@@ -66,6 +63,11 @@ class TransactionFragment : Fragment() {
         val manager1 = LinearLayoutManager(context, RecyclerView.VERTICAL, false)
         recyclerView.layoutManager = manager1
         recyclerView.adapter = transactionAdapter
+
+        summaryBtn.setOnClickListener {
+            val intent = Intent(context, SummaryActivity::class.java)
+            startActivity(intent)
+        }
         return view
 
     }

@@ -68,13 +68,8 @@ class TransactionDetailsActivity : AppCompatActivity() {
             background.setBackgroundColor(ContextCompat.getColor(this, R.color.red))
 
 
-        val categoryList: MutableList<Category> = mutableListOf()
+        val categoryList = PrefsHelper.loadCategories(this)
 
-        categoryList.add(Category("Select Category"))
-        categoryList.add(Category("Shopping"))
-        categoryList.add(Category("Bills"))
-        categoryList.add(Category("Entertainment"))
-        categoryList.add(Category("Food"))
         spinner.adapter = CategoryAdapter(this, R.layout.category_view_item, categoryList)
 
 
