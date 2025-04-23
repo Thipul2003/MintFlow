@@ -1,46 +1,41 @@
 package com.mintflow.personal.activity
 
+import android.graphics.Typeface
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import androidx.activity.enableEdgeToEdge
+import android.view.View
+import android.widget.AdapterView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.github.mikephil.charting.animation.Easing
+import com.github.mikephil.charting.components.Description
 import com.github.mikephil.charting.data.PieData
 import com.github.mikephil.charting.data.PieDataSet
 import com.github.mikephil.charting.data.PieEntry
 import com.mintflow.personal.R
 import com.mintflow.personal.adapter.CustomSpinnerAdapter
+import com.mintflow.personal.adapter.ExpenseSummaryAdapter
+import com.mintflow.personal.data.CategoryMap
+import com.mintflow.personal.data.PrefsHelper
 import com.mintflow.personal.databinding.ActivitySummaryBinding
-import com.mintflow.personal.model.Category
+import com.mintflow.personal.model.Summary
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.util.Calendar
 
 class SummaryActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySummaryBinding
+    private lateinit var summaryList: MutableList<Summary>
+    private var grandTotal: Double = 0.0
 
-    private val iconColorMap = HashMap<String, Int>()
-
-    init {
-        iconColorMap["Food"] = R.color.food_icon
-        iconColorMap["Transport"] = R.color.transport_icon
-        iconColorMap["Bills"] = R.color.bills_icon
-        iconColorMap["Entertainment"] = R.color.enter_icon
-        iconColorMap["Housing"] = R.color.house_icon
-        iconColorMap["Shopping"] = R.color.shopping_icon
-        iconColorMap["Health"] = R.color.health_icon
-        iconColorMap["Education"] = R.color.education_icon
-        iconColorMap["Personal Care"] = R.color.personal_icon
-        iconColorMap["Salary"] = R.color.work_icon
-        iconColorMap["Savings"] = R.color.savings_icon
-        iconColorMap["Travel"] = R.color.travel_icon
-        iconColorMap["Gifts"] = R.color.gift_icon
-        iconColorMap["Pets"] = R.color.pets_icon
-        iconColorMap["Debt Payment"] = R.color.debt_icon
-        iconColorMap["Subscription"] = R.color.subscription_icon
-
-    }
+    private val iconColorMap = CategoryMap().getIconColorMap()
+    private val bgColorMap = CategoryMap().getBgColorMap()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,63 +43,134 @@ class SummaryActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         setupMonthSpinner()
-        setupCategorySpinner()
-        binding.pieChart.post {
-            setupPieChart()
+        //month Selector
+        binding.spinner5.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(
+                parent: AdapterView<*>,
+                view: View?,
+                position: Int,
+                id: Long
+            ) {
+                val month = parent.selectedItemId + 1
+
+                loadExpensesSummary(month.toInt())
+                setupPieChart()
+                runOnUiThread {
+                    if (summaryList.isNotEmpty()) {
+                        binding.frameLayout3.visibility = View.GONE
+                        binding.pieChart.visibility = View.VISIBLE
+                        binding.recyclerView5.visibility = View.VISIBLE
+                    }
+                }
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>) {
+                // Optional: Handle case where nothing is selected
+            }
         }
+
+        summaryList = mutableListOf();
+
+        val transactionAdapter = ExpenseSummaryAdapter(summaryList, grandTotal, applicationContext)
+
+        val manager1 = LinearLayoutManager(applicationContext, RecyclerView.VERTICAL, false)
+        binding.recyclerView5.layoutManager = manager1
+        binding.recyclerView5.adapter = transactionAdapter
+
+
     }
+
 
     private fun setupMonthSpinner() {
-        val months = listOf("Month", "January", "February", "March", "April")
-        val adapter = CustomSpinnerAdapter(
-            this,
-            R.layout.rounded_spinner_view,
-            R.layout.month_dropdown_item,
-            months
-        )
-        binding.spinner5.adapter = adapter
-    }
-
-    private fun setupCategorySpinner() {
-        val categoryList = listOf(
-            Category("Category"),
-            Category("Shopping"),
-            Category("Bills"),
-            Category("Entertainment"),
-            Category("Food")
-        )
-        val categoryAdapter = CustomSpinnerAdapter(
-            this,
-            R.layout.rounded_spinner_view,
-            R.layout.month_dropdown_item,
-            categoryList
-        )
-        binding.spinner6.adapter = categoryAdapter
+        lifecycleScope.launch {
+            val months = withContext(Dispatchers.IO) {
+                PrefsHelper.loadMonths(applicationContext)
+            }
+            val monthAdapter = CustomSpinnerAdapter(
+                applicationContext,
+                R.layout.rounded_spinner_view,
+                R.layout.month_dropdown_item,
+                months
+            )
+            binding.spinner5.adapter = monthAdapter
+            binding.spinner5.setSelection(Calendar.getInstance().get(Calendar.MONTH))
+        }
     }
 
     private fun setupPieChart() {
         val pieEntryList = ArrayList<PieEntry>()
-        pieEntryList.add(PieEntry(10f, "Shopping"))
-        pieEntryList.add(PieEntry(20f, "Bills"))
-        pieEntryList.add(PieEntry(30f, "Entertainment"))
-
-        val pieDataSet = PieDataSet(pieEntryList, "Expense Categories")
-
         val colorList = ArrayList<Int>()
-        colorList.add(ContextCompat.getColor(this, R.color.primary))
-        colorList.add(ContextCompat.getColor(this, R.color.green))
-        colorList.add(ContextCompat.getColor(this, R.color.gift_icon))
+        val numberColorList = ArrayList<Int>()
+
+        for (summary in summaryList) {
+            pieEntryList.add(PieEntry(summary.total.toFloat(), summary.category))
+
+            if (iconColorMap.containsKey(summary.category)) {
+                colorList.add(ContextCompat.getColor(this, iconColorMap[summary.category]!!))
+            }
+            if (bgColorMap.containsKey(summary.category)) {
+                numberColorList.add(
+                    ContextCompat.getColor(
+                        applicationContext,
+                        bgColorMap[summary.category]!!
+                    )
+                )
+            }
+        }
+
+        val pieDataSet = PieDataSet(pieEntryList, "")
+        pieDataSet.setDrawValues(true)
+        pieDataSet.valueTextColor = ContextCompat.getColor(this, R.color.light_black)
+
         pieDataSet.colors = colorList
 
         val pieData = PieData(pieDataSet).apply {
             setValueTextSize(18f)
-            setValueTextColor(ContextCompat.getColor(this@SummaryActivity, R.color.primary))
+            setValueTextColors(numberColorList)
         }
 
         Handler(Looper.getMainLooper()).postDelayed({
-            binding.pieChart.data = pieData
-            binding.pieChart.animateY(1000, Easing.EaseInCirc)
-            binding.pieChart.invalidate()
+            val pieChart = binding.pieChart
+            val desc = Description()
+            desc.text = "Expense Summary"
+            pieChart.data = pieData
+            pieChart.description = desc
+            pieChart.centerText = "Expense"
+            pieChart.setCenterTextTypeface(Typeface.create("bold", R.font.inter_bold))
+            pieChart.animateY(1000, Easing.EaseInCirc)
+            pieChart.invalidate()
         }, 300)
     }
+
+    private fun loadExpensesSummary(selectedMonth: Int) {
+        summaryList.clear()
+
+        // 2) filter & group
+        val filtered = PrefsHelper.loadTransactions(this).filter { tx ->
+            tx.type == "Expense" &&
+                    Calendar.getInstance().apply { time = tx.date }.let {
+                        it.get(Calendar.YEAR) == Calendar.getInstance().get(Calendar.YEAR) &&
+                                it.get(Calendar.MONTH) == (selectedMonth - 1)
+                    }
+        }
+        val totalsByCat = filtered
+            .groupBy { it.category }
+            .mapValues { it.value.sumOf { tx -> tx.price } }
+
+        // 3) rebuild list
+        for ((cat, tot) in totalsByCat) {
+            summaryList.add(Summary(cat, tot))
+        }
+
+        // 4) recalc grand total
+        grandTotal = summaryList.sumOf { it.total }
+
+        // 5) push to adapter
+        (binding.recyclerView5.adapter as? ExpenseSummaryAdapter)
+            ?.updateData(summaryList, grandTotal)
+
+        // 6) redraw
+        binding.recyclerView5.adapter?.notifyDataSetChanged()
+    }
+
 }

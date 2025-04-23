@@ -32,6 +32,7 @@ class BudgetFragment : Fragment() {
 
     private lateinit var context: Context
     private lateinit var recyclerView: RecyclerView
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
