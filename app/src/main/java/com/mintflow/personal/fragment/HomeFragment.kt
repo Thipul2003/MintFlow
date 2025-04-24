@@ -90,5 +90,4 @@ class HomeFragment : Fragment() {
             else -> "Night"
         }
     }
-
 }

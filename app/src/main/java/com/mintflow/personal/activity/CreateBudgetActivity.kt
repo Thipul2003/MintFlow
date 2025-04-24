@@ -1,13 +1,20 @@
 package com.mintflow.personal.activity
 
+import android.Manifest
+import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.icu.util.Calendar
+import android.os.Build
 import android.os.Bundle
+import android.util.Log
+import android.widget.CompoundButton
 import android.widget.EditText
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -15,12 +22,15 @@ import com.google.android.material.button.MaterialButton
 import com.google.android.material.materialswitch.MaterialSwitch
 import com.mintflow.personal.R
 import com.mintflow.personal.adapter.CategoryAdapter
+import com.mintflow.personal.data.NotifyManager
 import com.mintflow.personal.data.PrefsHelper
 import com.mintflow.personal.listener.AmountListener
 import com.mintflow.personal.model.Budget
 import com.mintflow.personal.model.Category
 
 class CreateBudgetActivity : AppCompatActivity() {
+
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -36,7 +46,10 @@ class CreateBudgetActivity : AppCompatActivity() {
         val budgetEditText = findViewById<EditText>(R.id.editTextBudget)
         val spinner = findViewById<Spinner>(R.id.spinner4)
         val addBudgetBtn = findViewById<MaterialButton>(R.id.addBudgetBtn)
-        val alertReceive = findViewById<MaterialSwitch>(R.id.switch1)
+
+        NotifyManager().createNotificationChannel(this)
+
+        checkForPermission()
 
         currency.text = PrefsHelper.getSelectedCountrySymbol(this)
 
@@ -49,11 +62,11 @@ class CreateBudgetActivity : AppCompatActivity() {
             navigateToHome()
         }
 
+
         addBudgetBtn.setOnClickListener {
             val amount = budgetEditText.text.toString()
             val categoryObj = spinner.selectedItem as Category
             val selectedCategory = categoryObj.name
-            val alert = alertReceive.isChecked
             val clearText = amount.replace(",", "")
 
             if (amount.isEmpty()) {
@@ -65,6 +78,7 @@ class CreateBudgetActivity : AppCompatActivity() {
             } else if (selectedCategory == "Select Category") {
                 Toast.makeText(this, "Select category", Toast.LENGTH_SHORT).show()
             } else {
+
                 val newBudget = Budget(
                     category = selectedCategory,
                     spent = 0.0,
@@ -75,7 +89,14 @@ class CreateBudgetActivity : AppCompatActivity() {
 
                 val budgets = PrefsHelper.loadCategoryBudgets(this)
                 budgets.add(newBudget)
+
                 PrefsHelper.saveCategoryBudgets(this, budgets)
+                PrefsHelper.updateAllBudgetSpent(this)
+                if (PrefsHelper.getNotificationStatus(this)) {
+                    NotifyManager().checkAndNotifyBudgetStatus(this)
+                }
+
+
                 Toast.makeText(this, "Budget added", Toast.LENGTH_SHORT).show()
                 navigateToHome()
 
@@ -92,5 +113,36 @@ class CreateBudgetActivity : AppCompatActivity() {
         finish()
     }
 
+    override fun onResume() {
+        super.onResume()
+        PrefsHelper.updateAllBudgetSpent(this)
+    }
 
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 101) {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            } else {
+                checkForPermission()
+            }
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    private fun checkForPermission() {
+        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+            != PackageManager.PERMISSION_GRANTED
+        ) {
+            requestPermissions(
+                arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                101
+            )
+        }
+
+    }
 }

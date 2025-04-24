@@ -1,14 +1,19 @@
 package com.mintflow.personal.activity
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.res.ColorStateList
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.widget.ImageButton
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
@@ -23,6 +28,7 @@ import com.mintflow.personal.fragment.TransactionFragment
 class MainActivity : AppCompatActivity() {
     private var toggle = true
 
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -54,6 +60,15 @@ class MainActivity : AppCompatActivity() {
                     homeNav,
                     profileNav,
                     BudgetFragment(),
+                    fragmentViewId
+                )
+            } else if (from == "settings") {
+                changeFragment(
+                    profileNav,
+                    budgetNav,
+                    transactionNav,
+                    homeNav,
+                    ProfileFragment(),
                     fragmentViewId
                 )
             }

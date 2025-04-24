@@ -16,6 +16,7 @@ object PrefsHelper {
     private const val BUDGET = "categoryBudget"
     private const val TRANSACTIONS = "transactions"
     private const val SELECTED_COUNTRY = "selected_country"
+    private const val BUDGET_NOTIFY = "budget_notify"
     private const val SELECTED_COUNTRY_SYMBOL = "selected_country_symbol"
 
     fun saveUser(context: Context, user: String) {
@@ -26,6 +27,11 @@ object PrefsHelper {
     fun saveSelectedCountry(context: Context, countryCode: String) {
         val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
         prefs.edit() { putString(SELECTED_COUNTRY, countryCode) }
+    }
+
+    fun saveBudgetNotificationStatus(context: Context, status: Boolean) {
+        val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+        prefs.edit() { putBoolean(BUDGET_NOTIFY, status) }
     }
 
     fun saveSelectedCountrySymbol(context: Context, countrySymbol: String) {
@@ -77,6 +83,43 @@ object PrefsHelper {
         }
     }
 
+    fun updateAllBudgetSpent(context: Context) {
+        // 1. load existing budgets
+        val budgets = PrefsHelper.loadCategoryBudgets(context)
+
+        // 2. load all transactions
+        val allTxns = PrefsHelper.loadTransactions(context)
+
+        // calendar instance to reuse
+        val cal = android.icu.util.Calendar.getInstance()
+
+        budgets.forEach { budget ->
+            // sum matching expenses
+            val spent = allTxns
+                .asSequence()
+                .filter { txn ->
+                    if (txn.type != "Expense" || txn.category != budget.category) return@filter false
+
+                    // set calendar to the transaction's date
+                    cal.time = txn.date
+                    val txnMonth = cal.get(android.icu.util.Calendar.MONTH)      // 0–11
+                    val txnYear = cal.get(android.icu.util.Calendar.YEAR)
+
+                    txnMonth == budget.month && txnYear == budget.year
+                }
+                .sumOf { it.price }
+
+            budget.spent = spent
+        }
+
+        // 4. save budgets back
+        PrefsHelper.saveCategoryBudgets(context, budgets)
+    }
+
+    fun getNotificationStatus(context: Context): Boolean {
+        val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+        return prefs.getBoolean(BUDGET_NOTIFY, false)
+    }
 
     fun getSelectedCountry(context: Context): String? {
         val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)

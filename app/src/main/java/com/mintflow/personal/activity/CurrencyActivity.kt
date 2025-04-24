@@ -54,7 +54,10 @@ class CurrencyActivity : AppCompatActivity() {
 
         val savedCode = PrefsHelper.getSelectedCountry(this)
 
-        val adapter = CountryAdapter(countryList, savedCode) { selected ->
+        val adapter = CountryAdapter(
+            countryList, savedCode,
+            activity = this
+        ) { selected ->
             PrefsHelper.saveSelectedCountry(this, selected.code)
             PrefsHelper.saveSelectedCountrySymbol(this, selected.sign)
             Toast.makeText(this, "Selected: ${selected.name}", Toast.LENGTH_SHORT).show()
