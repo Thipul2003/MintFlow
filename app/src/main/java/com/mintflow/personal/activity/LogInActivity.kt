@@ -34,6 +34,13 @@ class LogInActivity : AppCompatActivity() {
         val editTextEmail = findViewById<EditText>(R.id.editTextEmail2)
         val editTextPassword = findViewById<EditText>(R.id.editTextPassword2)
         val toggleBtn = findViewById<ImageView>(R.id.imageView26)
+        val json = PrefsHelper.getUser(this)
+        val userObject = Gson().fromJson(json, User::class.java)
+
+        if (json != null) {
+            editTextEmail.setText(userObject.email)
+            editTextPassword.setText(userObject.password)
+        }
 
         toggleBtn.setOnClickListener {
             if (visible) {
@@ -42,7 +49,8 @@ class LogInActivity : AppCompatActivity() {
                 visible = false
             } else {
                 toggleBtn.setImageResource(R.drawable.eye_regular)
-                editTextPassword.transformationMethod = android.text.method.PasswordTransformationMethod.getInstance()
+                editTextPassword.transformationMethod =
+                    android.text.method.PasswordTransformationMethod.getInstance()
                 visible = true
             }
         }
@@ -65,9 +73,6 @@ class LogInActivity : AppCompatActivity() {
                 )
 
             } else {
-                val json = PrefsHelper.getUser(this)
-                val userObject = Gson().fromJson(json, User::class.java)
-
                 if (json == null) {
                     Toast.makeText(this, "Invalid Credentials", Toast.LENGTH_SHORT)
                         .show()
