@@ -18,6 +18,7 @@ import com.google.android.material.button.MaterialButton
 import com.google.gson.Gson
 import com.mintflow.personal.R
 import com.mintflow.personal.adapter.CategoryAdapter
+import com.mintflow.personal.data.NotifyManager
 import com.mintflow.personal.data.PrefsHelper
 import com.mintflow.personal.data.PrefsHelper.loadTransactions
 import com.mintflow.personal.listener.AmountListener
@@ -52,6 +53,8 @@ class TransactionDetailsActivity : AppCompatActivity() {
         val spinner = findViewById<Spinner>(R.id.spinner4)
         val editBtn = findViewById<MaterialButton>(R.id.editTransactionBtn)
         val background = findViewById<ConstraintLayout>(R.id.main2)
+
+        NotifyManager().createNotificationChannel(this)
 
         AmountListener().divide(amount)
         dateTime.text =
@@ -125,13 +128,17 @@ class TransactionDetailsActivity : AppCompatActivity() {
 
                 val transactions = loadTransactions(this)
                 transactions.add(editTransaction)
+
                 PrefsHelper.updateTransaction(this, editTransaction)
+                PrefsHelper.updateAllBudgetSpent(this)
+
+                if (PrefsHelper.getNotificationStatus(this)) {
+                    NotifyManager().checkAndNotifyBudgetStatus(this)
+                }
                 Toast.makeText(this, "Transaction Updated", Toast.LENGTH_SHORT).show()
                 navigateToHome()
 
             }
-
-
         }
 
         deleteBtn.setOnClickListener {
