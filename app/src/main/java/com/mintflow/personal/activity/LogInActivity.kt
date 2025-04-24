@@ -5,6 +5,7 @@ import android.graphics.Paint
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -18,6 +19,7 @@ import com.mintflow.personal.model.User
 import com.mintflow.personal.model.Validations
 
 class LogInActivity : AppCompatActivity() {
+    private var visible = true
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -31,7 +33,19 @@ class LogInActivity : AppCompatActivity() {
         val navigateToSignUpBtn = findViewById<TextView>(R.id.navigateToSignUp)
         val editTextEmail = findViewById<EditText>(R.id.editTextEmail2)
         val editTextPassword = findViewById<EditText>(R.id.editTextPassword2)
+        val toggleBtn = findViewById<ImageView>(R.id.imageView26)
 
+        toggleBtn.setOnClickListener {
+            if (visible) {
+                toggleBtn.setImageResource(R.drawable.eye_slash_regular)
+                editTextPassword.transformationMethod = null
+                visible = false
+            } else {
+                toggleBtn.setImageResource(R.drawable.eye_regular)
+                editTextPassword.transformationMethod = android.text.method.PasswordTransformationMethod.getInstance()
+                visible = true
+            }
+        }
         navigateToSignUpBtn.paintFlags = navigateToSignUpBtn.paintFlags or Paint.UNDERLINE_TEXT_FLAG
 
         loginBtn.setOnClickListener {

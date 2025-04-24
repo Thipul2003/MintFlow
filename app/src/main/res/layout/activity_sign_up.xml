@@ -104,7 +104,6 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:drawableStart="@drawable/lock_solid"
-                            android:drawableEnd="@drawable/eye_regular"
                             android:drawablePadding="20dp"
                             android:drawableTint="@color/light_grey"
                             android:fontFamily="@font/inter_regular"
@@ -206,6 +205,16 @@
                             android:fontFamily="@font/inter_regular"
                             android:hint="@string/hint3" />
                     </com.google.android.material.textfield.TextInputLayout>
+
+                    <ImageView
+                        android:id="@+id/imageView28"
+                        android:layout_width="50dp"
+                        android:layout_height="0dp"
+                        android:scaleType="centerInside"
+                        app:layout_constraintBottom_toBottomOf="@+id/textInputLayout1"
+                        app:layout_constraintEnd_toEndOf="@+id/textInputLayout1"
+                        app:layout_constraintTop_toTopOf="@+id/textInputLayout1"
+                        app:srcCompat="@drawable/eye_regular" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </LinearLayout>

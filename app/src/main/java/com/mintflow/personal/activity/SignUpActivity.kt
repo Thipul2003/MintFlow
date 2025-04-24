@@ -7,6 +7,7 @@ import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.RadioButton
 import android.widget.TextView
 import android.widget.Toast
@@ -28,6 +29,8 @@ class SignUpActivity : AppCompatActivity() {
     private lateinit var editTextName: EditText
     private lateinit var editTextEmail: EditText
     private lateinit var editTextPassword: EditText
+    private var visible = true
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,10 +43,23 @@ class SignUpActivity : AppCompatActivity() {
         }
         signupBtn = findViewById(R.id.signUpBtn)
         val navigateToLoginBtn = findViewById<TextView>(R.id.navigateToLogin)
+        val toggleBtn = findViewById<ImageView>(R.id.imageView28)
         editTextName = findViewById(R.id.editTextName)
         editTextEmail = findViewById(R.id.editTextEmail)
         editTextPassword = findViewById(R.id.editTextPassword)
         val termsAndConditions = findViewById<MaterialCheckBox>(R.id.radioButton1)
+
+        toggleBtn.setOnClickListener {
+            if (visible) {
+                toggleBtn.setImageResource(R.drawable.eye_slash_regular)
+                editTextPassword.transformationMethod = null
+                visible = false
+            } else {
+                toggleBtn.setImageResource(R.drawable.eye_regular)
+                editTextPassword.transformationMethod = android.text.method.PasswordTransformationMethod.getInstance()
+                visible = true
+            }
+        }
 
         navigateToLoginBtn.paintFlags = navigateToLoginBtn.paintFlags or Paint.UNDERLINE_TEXT_FLAG
 

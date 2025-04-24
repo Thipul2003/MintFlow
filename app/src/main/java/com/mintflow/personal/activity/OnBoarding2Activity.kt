@@ -66,7 +66,7 @@ class OnBoarding2Activity : AppCompatActivity() {
         sliderView.indicatorSelectedColor = getColor(R.color.primary)
         sliderView.indicatorRadius = 5
         sliderView.indicatorUnselectedColor = Color.WHITE
-        sliderView.scrollTimeInSec = 4
+        sliderView.scrollTimeInSec = 2
         sliderView.startAutoCycle()
 
         signUpBtn.setOnClickListener {
