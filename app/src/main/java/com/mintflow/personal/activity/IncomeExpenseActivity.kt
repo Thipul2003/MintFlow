@@ -114,6 +114,9 @@ class IncomeExpenseActivity : AppCompatActivity() {
                     PrefsHelper.saveTransactions(this, transactions)
                     resetFields()
                     Toast.makeText(this, "Transaction Added", Toast.LENGTH_SHORT).show()
+                    val i = Intent(this, MainActivity::class.java)
+                    startActivity(i)
+                    finish()
                 }
             }
 
