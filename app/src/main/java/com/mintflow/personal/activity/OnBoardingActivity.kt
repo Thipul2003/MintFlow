@@ -24,7 +24,8 @@ class OnBoardingActivity : AppCompatActivity() {
         val navigateToLoginBtn = findViewById<TextView>(R.id.navigateToLoginFromGetStartedBtn)
 
         getStartedBtn.setOnClickListener {
-
+            startActivity(Intent(this, OnBoarding2Activity::class.java))
+            finish()
         }
 
         navigateToLoginBtn.setOnClickListener {
