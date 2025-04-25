@@ -49,7 +49,7 @@ object PrefsHelper {
         context: Context,
         transactionList: List<Transaction>,
         userEmail: String
-    ) { //done
+    ) {
         val sharedPreferences = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
         sharedPreferences.edit() {
             val gson = Gson()
@@ -58,11 +58,11 @@ object PrefsHelper {
         }
     }
 
-    fun saveCategoryBudgets(context: Context, budgets: List<Budget>) {
+    fun saveCategoryBudgets(context: Context, budgets: List<Budget>, userEmail: String) {
         val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
         prefs.edit() {
             val json = Gson().toJson(budgets)
-            putString(BUDGET, json)
+            putString(BUDGET + "_" + userEmail, json)
         }
     }
 
@@ -84,7 +84,7 @@ object PrefsHelper {
         }
     }
 
-    fun updateTransaction(context: Context, updatedTxn: Transaction, userEmail: String) { //done
+    fun updateTransaction(context: Context, updatedTxn: Transaction, userEmail: String) {
         val transactions = loadTransactions(context, userEmail).toMutableList()
         val index = transactions.indexOfFirst { it.id == updatedTxn.id }
         if (index != -1) {
@@ -93,8 +93,8 @@ object PrefsHelper {
         }
     }
 
-    fun updateAllBudgetSpent(context: Context, userEmail: String) { //done
-        val budgets = loadCategoryBudgets(context)
+    fun updateAllBudgetSpent(context: Context, userEmail: String) {
+        val budgets = loadCategoryBudgets(context, userEmail)
 
         val allTxns = loadTransactions(context, userEmail)
 
@@ -117,7 +117,7 @@ object PrefsHelper {
             budget.spent = spent
         }
 
-        saveCategoryBudgets(context, budgets)
+        saveCategoryBudgets(context, budgets, userEmail)
     }
 
     fun getNotificationStatus(context: Context): Boolean {
@@ -170,9 +170,9 @@ object PrefsHelper {
     }
 
 
-    fun loadCategoryBudgets(context: Context): MutableList<Budget> {
+    fun loadCategoryBudgets(context: Context, userEmail: String): MutableList<Budget> {
         val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
-        val json = prefs.getString(BUDGET, null)
+        val json = prefs.getString(BUDGET + "_" + userEmail, null)
         val type = object : TypeToken<MutableList<Budget>>() {}.type
         return Gson().fromJson(json, type) ?: mutableListOf()
     }

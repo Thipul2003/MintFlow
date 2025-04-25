@@ -6,7 +6,9 @@ import android.content.Context
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import com.google.gson.Gson
 import com.mintflow.personal.R
+import com.mintflow.personal.model.User
 
 class NotifyManager {
     fun createNotificationChannel(context: Context) {
@@ -24,8 +26,8 @@ class NotifyManager {
         }
     }
 
-    fun checkAndNotifyBudgetStatus(context: Context) {
-        val budgetList = PrefsHelper.loadCategoryBudgets(context)
+    fun checkAndNotifyBudgetStatus(context: Context , user: User) {
+        val budgetList = PrefsHelper.loadCategoryBudgets(context, user.email)
 
         for (budget in budgetList) {
             val percent =

@@ -93,15 +93,15 @@ class CreateBudgetActivity : AppCompatActivity() {
                     year = Calendar.getInstance().get(Calendar.YEAR),
                 )
 
-                val budgets = PrefsHelper.loadCategoryBudgets(this)
+                val budgets = PrefsHelper.loadCategoryBudgets(this, user.email)
                 budgets.add(newBudget)
 
-                PrefsHelper.saveCategoryBudgets(this, budgets)
+                PrefsHelper.saveCategoryBudgets(this, budgets, user.email)
                 PrefsHelper.updateAllBudgetSpent(
                     this, user.email
                 )
                 if (PrefsHelper.getNotificationStatus(this)) {
-                    NotifyManager().checkAndNotifyBudgetStatus(this)
+                    NotifyManager().checkAndNotifyBudgetStatus(this, user)
                 }
 
 
@@ -136,7 +136,7 @@ class CreateBudgetActivity : AppCompatActivity() {
         if (requestCode == 101) {
             if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
             } else {
-                checkForPermission()
+//                checkForPermission()
             }
         }
     }

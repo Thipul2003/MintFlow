@@ -70,7 +70,7 @@ class BudgetFragment : Fragment() {
             }
         }
 
-        val budgetList = PrefsHelper.loadCategoryBudgets(context)
+        val budgetList = PrefsHelper.loadCategoryBudgets(context, user.email)
         val budgetAdapter = BudgetAdapter(budgetList, context)
 
         val manager1 = LinearLayoutManager(context, RecyclerView.VERTICAL, false)
@@ -112,7 +112,7 @@ class BudgetFragment : Fragment() {
             }
         }
 
-        val allBudgets = PrefsHelper.loadCategoryBudgets(context)
+        val allBudgets = PrefsHelper.loadCategoryBudgets(context, user.email)
         val filteredBudgets = allBudgets
             .filter { it.month == month && it.year == currentYear }
             .map {

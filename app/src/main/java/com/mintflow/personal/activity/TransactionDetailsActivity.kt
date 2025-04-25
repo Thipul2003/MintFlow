@@ -136,7 +136,7 @@ class TransactionDetailsActivity : AppCompatActivity() {
                 PrefsHelper.updateAllBudgetSpent(this, user.email)
 
                 if (PrefsHelper.getNotificationStatus(this)) {
-                    NotifyManager().checkAndNotifyBudgetStatus(this)
+                    NotifyManager().checkAndNotifyBudgetStatus(this, user)
                 }
                 Toast.makeText(this, "Transaction Updated", Toast.LENGTH_SHORT).show()
                 navigateToHome()
