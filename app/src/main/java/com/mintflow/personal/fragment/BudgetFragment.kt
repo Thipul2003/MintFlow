@@ -17,6 +17,7 @@ import androidx.lifecycle.findViewTreeViewModelStoreOwner
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
+import com.google.gson.Gson
 import com.mintflow.personal.R
 import com.mintflow.personal.activity.CreateBudgetActivity
 import com.mintflow.personal.activity.IncomeExpenseActivity
@@ -27,11 +28,13 @@ import com.mintflow.personal.adapter.TransactionAdapter
 import com.mintflow.personal.data.PrefsHelper
 import com.mintflow.personal.model.Budget
 import com.mintflow.personal.model.Category
+import com.mintflow.personal.model.User
 
 class BudgetFragment : Fragment() {
 
     private lateinit var context: Context
     private lateinit var recyclerView: RecyclerView
+    private lateinit var user: User
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -44,6 +47,9 @@ class BudgetFragment : Fragment() {
         val createBudgetBtn = view.findViewById<MaterialButton>(R.id.createBudgetBtn)
         context = requireContext()
         val monthList = PrefsHelper.loadMonths(context)
+        val userJson = PrefsHelper.getUser(context)
+        user = Gson().fromJson(userJson, User::class.java)
+
 
         spinner.adapter = MonthAdapter(context, R.layout.month_view_item, monthList)
         val currentMonthIndex = Calendar.getInstance().get(Calendar.MONTH)
@@ -89,7 +95,7 @@ class BudgetFragment : Fragment() {
 
     private fun loadBudgetData(month: Int) {
         val currentYear = Calendar.getInstance().get(Calendar.YEAR)
-        val transactions = PrefsHelper.loadTransactions(context)
+        val transactions = PrefsHelper.loadTransactions(context, user.email)
         val categoryExpenseMap = mutableMapOf<String, Double>()
 
         for (transaction in transactions) {

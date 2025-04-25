@@ -17,6 +17,7 @@ import com.github.mikephil.charting.components.Description
 import com.github.mikephil.charting.data.PieData
 import com.github.mikephil.charting.data.PieDataSet
 import com.github.mikephil.charting.data.PieEntry
+import com.google.gson.Gson
 import com.mintflow.personal.R
 import com.mintflow.personal.adapter.CustomSpinnerAdapter
 import com.mintflow.personal.adapter.ExpenseSummaryAdapter
@@ -24,6 +25,7 @@ import com.mintflow.personal.data.CategoryMap
 import com.mintflow.personal.data.PrefsHelper
 import com.mintflow.personal.databinding.ActivitySummaryBinding
 import com.mintflow.personal.model.Summary
+import com.mintflow.personal.model.User
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -33,6 +35,7 @@ class SummaryActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySummaryBinding
     private lateinit var summaryList: MutableList<Summary>
     private var grandTotal: Double = 0.0
+    private lateinit var user: User
 
     private val iconColorMap = CategoryMap().getIconColorMap()
     private val bgColorMap = CategoryMap().getBgColorMap()
@@ -41,6 +44,8 @@ class SummaryActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivitySummaryBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        val userJson = PrefsHelper.getUser(this)
+        user = Gson().fromJson(userJson, User::class.java)
 
         setupMonthSpinner()
         //month Selector
@@ -146,7 +151,7 @@ class SummaryActivity : AppCompatActivity() {
         summaryList.clear()
 
         // 2) filter & group
-        val filtered = PrefsHelper.loadTransactions(this).filter { tx ->
+        val filtered = PrefsHelper.loadTransactions(this, user.email).filter { tx ->
             tx.type == "Expense" &&
                     Calendar.getInstance().apply { time = tx.date }.let {
                         it.get(Calendar.YEAR) == Calendar.getInstance().get(Calendar.YEAR) &&

@@ -20,6 +20,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.materialswitch.MaterialSwitch
+import com.google.gson.Gson
 import com.mintflow.personal.R
 import com.mintflow.personal.adapter.CategoryAdapter
 import com.mintflow.personal.data.NotifyManager
@@ -27,8 +28,11 @@ import com.mintflow.personal.data.PrefsHelper
 import com.mintflow.personal.listener.AmountListener
 import com.mintflow.personal.model.Budget
 import com.mintflow.personal.model.Category
+import com.mintflow.personal.model.User
 
 class CreateBudgetActivity : AppCompatActivity() {
+
+    private lateinit var user: User
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,6 +50,8 @@ class CreateBudgetActivity : AppCompatActivity() {
         val budgetEditText = findViewById<EditText>(R.id.editTextBudget)
         val spinner = findViewById<Spinner>(R.id.spinner4)
         val addBudgetBtn = findViewById<MaterialButton>(R.id.addBudgetBtn)
+        val userJson = PrefsHelper.getUser(this)
+        user = Gson().fromJson(userJson, User::class.java)
 
         NotifyManager().createNotificationChannel(this)
 
@@ -91,7 +97,9 @@ class CreateBudgetActivity : AppCompatActivity() {
                 budgets.add(newBudget)
 
                 PrefsHelper.saveCategoryBudgets(this, budgets)
-                PrefsHelper.updateAllBudgetSpent(this)
+                PrefsHelper.updateAllBudgetSpent(
+                    this, user.email
+                )
                 if (PrefsHelper.getNotificationStatus(this)) {
                     NotifyManager().checkAndNotifyBudgetStatus(this)
                 }
@@ -115,7 +123,7 @@ class CreateBudgetActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        PrefsHelper.updateAllBudgetSpent(this)
+        PrefsHelper.updateAllBudgetSpent(this, user.email)
     }
 
 

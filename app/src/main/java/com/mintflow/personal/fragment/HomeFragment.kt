@@ -45,7 +45,7 @@ class HomeFragment : Fragment() {
         val currentYear = currentCalendar.get(Calendar.YEAR)
         val currentMonth = currentCalendar.get(Calendar.MONTH)
 
-        val transactions = PrefsHelper.loadTransactions(context)
+        val transactions = PrefsHelper.loadTransactions(context,user.email)
         val monthlyTransactions = mutableListOf<Transaction>()
         var totalIncome = 0.0
         var totalExpense = 0.0

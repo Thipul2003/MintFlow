@@ -13,12 +13,14 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.button.MaterialButton
+import com.google.gson.Gson
 import com.mintflow.personal.R
 import com.mintflow.personal.adapter.CategoryAdapter
 import com.mintflow.personal.data.NotifyManager
 import com.mintflow.personal.data.PrefsHelper
 import com.mintflow.personal.model.Category
 import com.mintflow.personal.model.Transaction
+import com.mintflow.personal.model.User
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -48,6 +50,8 @@ class IncomeExpenseActivity : AppCompatActivity() {
         spinner = findViewById(R.id.spinner)
         val intent = intent
         val type = intent.getStringExtra("type")
+        val userJson = PrefsHelper.getUser(this)
+        val user = Gson().fromJson(userJson, User::class.java)
 
         NotifyManager().createNotificationChannel(this)
 
@@ -108,13 +112,13 @@ class IncomeExpenseActivity : AppCompatActivity() {
                     }
                 }
 
-                val transactions = PrefsHelper.loadTransactions(this)
+                val transactions = PrefsHelper.loadTransactions(this, user.email)
                 if (newTransaction != null) {
                     transactions.add(newTransaction)
-                    PrefsHelper.saveTransactions(this, transactions)
+                    PrefsHelper.saveTransactions(this, transactions, user.email)
                     resetFields()
 
-                    PrefsHelper.updateAllBudgetSpent(this)
+                    PrefsHelper.updateAllBudgetSpent(this, user.email)
                     if (PrefsHelper.getNotificationStatus(this)) {
                         NotifyManager().checkAndNotifyBudgetStatus(this)
                     }
@@ -157,54 +161,4 @@ class IncomeExpenseActivity : AppCompatActivity() {
         view.error = message
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
     }
-
-//    private fun createNotificationChannel() {
-//        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-//            val name = "Budget Alerts"
-//            val descriptionText = "Alerts when you exceed or approach your budget"
-//            val importance = NotifyManager.IMPORTANCE_HIGH
-//            val channel = NotificationChannel("BUDGET_ALERTS", name, importance).apply {
-//                description = descriptionText
-//            }
-//
-//            val notificationManager: NotifyManager =
-//                getSystemService(Context.NOTIFICATION_SERVICE) as NotifyManager
-//            notificationManager.createNotificationChannel(channel)
-//        }
-//    }
-//
-//    private fun checkAndNotifyBudgetStatus(context: Context) {
-//        val budgetList = PrefsHelper.loadCategoryBudgets(this)
-//
-//        for (budget in budgetList) {
-//            val percent =
-//                ((budget.spent / budget.budget) * 100).coerceAtMost(100.0).toInt()
-//            val remaining = budget.budget - budget.spent
-//
-//            val message = when {
-//                remaining <= 0 -> "You've exceeded your ${budget.category} budget!"
-//                percent in 81..99 -> "You've near your ${budget.category} budget!"
-//                else -> null
-//            }
-//
-//            message?.let {
-//                sendBudgetNotification(context, budget.category, it)
-//            }
-//        }
-//    }
-//
-//    private fun sendBudgetNotification(context: Context, category: String, message: String) {
-//        val builder = NotificationCompat.Builder(context, "BUDGET_ALERTS")
-//            .setSmallIcon(R.drawable.notification)
-//            .setContentTitle("Budget Alert: $category")
-//            .setContentText(message)
-//            .setPriority(NotificationCompat.PRIORITY_HIGH)
-//            .setAutoCancel(true)
-//
-//        val notificationManager = NotificationManagerCompat.from(context)
-//        val notificationId = category.hashCode()
-//        notificationManager.notify(notificationId, builder.build())
-//    }
-
-
 }

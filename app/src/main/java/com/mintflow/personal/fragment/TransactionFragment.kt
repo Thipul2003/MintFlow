@@ -13,6 +13,7 @@ import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
+import com.google.gson.Gson
 import com.mintflow.personal.R
 import com.mintflow.personal.activity.SummaryActivity
 import com.mintflow.personal.adapter.CategoryAdapter
@@ -20,6 +21,7 @@ import com.mintflow.personal.adapter.TransactionAdapter
 import com.mintflow.personal.data.PrefsHelper
 import com.mintflow.personal.model.Category
 import com.mintflow.personal.model.Transaction
+import com.mintflow.personal.model.User
 import java.util.Calendar
 
 class TransactionFragment : Fragment() {
@@ -27,6 +29,7 @@ class TransactionFragment : Fragment() {
     private lateinit var context: Context
     private lateinit var monthlyTransactions: MutableList<Transaction>
     private lateinit var recyclerView: RecyclerView
+    private lateinit var user: User
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -37,6 +40,9 @@ class TransactionFragment : Fragment() {
         val summaryBtn = view.findViewById<MaterialButton>(R.id.button2)
         context = requireContext()
         val categoryList = PrefsHelper.loadCategories(context)
+
+        val userJson = PrefsHelper.getUser(context)
+        user = Gson().fromJson(userJson, User::class.java)
 
         spinner.adapter = CategoryAdapter(context, R.layout.category_view_item, categoryList)
         spinner.setSelection(0)
@@ -73,7 +79,7 @@ class TransactionFragment : Fragment() {
     }
 
     private fun loadTransactions(category: String) {
-        val transactions = PrefsHelper.loadTransactions(context)
+        val transactions = PrefsHelper.loadTransactions(context, user.email)
         val currentMonth = Calendar.getInstance().get(Calendar.MONTH)
         val currentYear = Calendar.getInstance().get(Calendar.YEAR)
 

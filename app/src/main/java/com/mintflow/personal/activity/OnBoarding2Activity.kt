@@ -32,7 +32,6 @@ class OnBoarding2Activity : AppCompatActivity() {
         val sliderView = findViewById<SliderView>(R.id.imageSlider)
         val sliderItems = mutableListOf<SliderItem>()
 
-        // 1) Populate your items
         sliderItems.add(
             SliderItem(
                 "Gain total control of your money",

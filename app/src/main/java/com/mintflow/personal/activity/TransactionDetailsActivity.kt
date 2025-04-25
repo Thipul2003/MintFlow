@@ -24,6 +24,7 @@ import com.mintflow.personal.data.PrefsHelper.loadTransactions
 import com.mintflow.personal.listener.AmountListener
 import com.mintflow.personal.model.Category
 import com.mintflow.personal.model.Transaction
+import com.mintflow.personal.model.User
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -53,6 +54,8 @@ class TransactionDetailsActivity : AppCompatActivity() {
         val spinner = findViewById<Spinner>(R.id.spinner4)
         val editBtn = findViewById<MaterialButton>(R.id.editTransactionBtn)
         val background = findViewById<ConstraintLayout>(R.id.main2)
+        val userJson = PrefsHelper.getUser(this)
+        val user = Gson().fromJson(userJson, User::class.java)
 
         NotifyManager().createNotificationChannel(this)
 
@@ -93,7 +96,7 @@ class TransactionDetailsActivity : AppCompatActivity() {
             }
 
             override fun onNothingSelected(parent: AdapterView<*>) {
-                // Optional: Handle case where nothing is selected
+
             }
         }
 
@@ -126,11 +129,11 @@ class TransactionDetailsActivity : AppCompatActivity() {
                     transaction.type
                 )
 
-                val transactions = loadTransactions(this)
+                val transactions = loadTransactions(this, user.email)
                 transactions.add(editTransaction)
 
-                PrefsHelper.updateTransaction(this, editTransaction)
-                PrefsHelper.updateAllBudgetSpent(this)
+                PrefsHelper.updateTransaction(this, editTransaction, user.email)
+                PrefsHelper.updateAllBudgetSpent(this, user.email)
 
                 if (PrefsHelper.getNotificationStatus(this)) {
                     NotifyManager().checkAndNotifyBudgetStatus(this)
@@ -142,9 +145,9 @@ class TransactionDetailsActivity : AppCompatActivity() {
         }
 
         deleteBtn.setOnClickListener {
-            val transactionList = loadTransactions(this).toMutableList()
+            val transactionList = loadTransactions(this, user.email).toMutableList()
             transactionList.remove(transaction)
-            PrefsHelper.saveTransactions(this, transactionList)
+            PrefsHelper.saveTransactions(this, transactionList, user.email)
             Toast.makeText(this, "Transaction Deleted", Toast.LENGTH_SHORT).show()
             navigateToHome()
         }

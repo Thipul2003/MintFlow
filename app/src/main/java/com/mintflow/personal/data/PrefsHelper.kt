@@ -45,12 +45,16 @@ object PrefsHelper {
         prefs.edit() { putString(SELECTED_COUNTRY_SYMBOL, countrySymbol) }
     }
 
-    fun saveTransactions(context: Context, transactionList: List<Transaction>) {
+    fun saveTransactions(
+        context: Context,
+        transactionList: List<Transaction>,
+        userEmail: String
+    ) { //done
         val sharedPreferences = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
         sharedPreferences.edit() {
             val gson = Gson()
             val json = gson.toJson(transactionList)
-            putString(TRANSACTIONS, json)
+            putString(TRANSACTIONS + "_" + userEmail, json)
         }
     }
 
@@ -80,33 +84,28 @@ object PrefsHelper {
         }
     }
 
-    fun updateTransaction(context: Context, updatedTxn: Transaction) {
-        val transactions = loadTransactions(context).toMutableList()
+    fun updateTransaction(context: Context, updatedTxn: Transaction, userEmail: String) { //done
+        val transactions = loadTransactions(context, userEmail).toMutableList()
         val index = transactions.indexOfFirst { it.id == updatedTxn.id }
         if (index != -1) {
             transactions[index] = updatedTxn
-            saveTransactions(context, transactions)
+            saveTransactions(context, transactions, userEmail)
         }
     }
 
-    fun updateAllBudgetSpent(context: Context) {
-        // 1. load existing budgets
-        val budgets = PrefsHelper.loadCategoryBudgets(context)
+    fun updateAllBudgetSpent(context: Context, userEmail: String) { //done
+        val budgets = loadCategoryBudgets(context)
 
-        // 2. load all transactions
-        val allTxns = PrefsHelper.loadTransactions(context)
+        val allTxns = loadTransactions(context, userEmail)
 
-        // calendar instance to reuse
         val cal = android.icu.util.Calendar.getInstance()
 
         budgets.forEach { budget ->
-            // sum matching expenses
             val spent = allTxns
                 .asSequence()
                 .filter { txn ->
                     if (txn.type != "Expense" || txn.category != budget.category) return@filter false
 
-                    // set calendar to the transaction's date
                     cal.time = txn.date
                     val txnMonth = cal.get(android.icu.util.Calendar.MONTH)      // 0–11
                     val txnYear = cal.get(android.icu.util.Calendar.YEAR)
@@ -118,8 +117,7 @@ object PrefsHelper {
             budget.spent = spent
         }
 
-        // 4. save budgets back
-        PrefsHelper.saveCategoryBudgets(context, budgets)
+        saveCategoryBudgets(context, budgets)
     }
 
     fun getNotificationStatus(context: Context): Boolean {
@@ -147,10 +145,10 @@ object PrefsHelper {
         return prefs.getString(USER, null)
     }
 
-    fun loadTransactions(context: Context): MutableList<Transaction> {
+    fun loadTransactions(context: Context, userEmail: String): MutableList<Transaction> {  //done
         val sharedPreferences = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
         val gson = Gson()
-        val json = sharedPreferences.getString(TRANSACTIONS, null)
+        val json = sharedPreferences.getString(TRANSACTIONS + "_" + userEmail, null)
         val type = object : TypeToken<MutableList<Transaction>>() {}.type
         return gson.fromJson(json, type) ?: mutableListOf()
     }
@@ -183,6 +181,12 @@ object PrefsHelper {
     fun removeUser(context: Context) {
         val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
         prefs.edit() { remove(USER) }
+    }
+
+    fun clearAllData(context: Context) {
+        val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+        prefs.edit().clear().apply()
+
     }
 
 }

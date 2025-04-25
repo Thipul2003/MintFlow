@@ -21,6 +21,7 @@ import com.mintflow.personal.model.Transaction
 import com.mintflow.personal.model.User
 
 class ProfileFragment : Fragment() {
+    private lateinit var user: User
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -35,7 +36,7 @@ class ProfileFragment : Fragment() {
         val email = view.findViewById<TextView>(R.id.textView46)
 
         val userJson = PrefsHelper.getUser(context)
-        val user = Gson().fromJson(userJson, User::class.java)
+        user = Gson().fromJson(userJson, User::class.java)
 
         name.text = user.fullName
         email.text = user.email
@@ -45,7 +46,7 @@ class ProfileFragment : Fragment() {
             startActivity(intent)
         }
         exportBtn.setOnClickListener {
-            exportTransactions(context, PrefsHelper.loadTransactions(context))
+            exportTransactions(context, PrefsHelper.loadTransactions(context, user.email))
         }
         restoreBtn.setOnClickListener {
             val restored = restoreTransactions(context)
@@ -99,7 +100,7 @@ class ProfileFragment : Fragment() {
         context: Context,
         restoredList: List<Transaction>
     ) {
-        PrefsHelper.saveTransactions(context, restoredList)
+        PrefsHelper.saveTransactions(context, restoredList, user.email)
     }
 
 
