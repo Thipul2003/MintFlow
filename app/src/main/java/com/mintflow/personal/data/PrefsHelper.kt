@@ -17,6 +17,7 @@ object PrefsHelper {
     private const val TRANSACTIONS = "transactions"
     private const val SELECTED_COUNTRY = "selected_country"
     private const val BUDGET_NOTIFY = "budget_notify"
+    private const val REMINDER_NOTIFY = "reminder_notify"
     private const val SELECTED_COUNTRY_SYMBOL = "selected_country_symbol"
 
     fun saveUser(context: Context, user: String) {
@@ -32,6 +33,11 @@ object PrefsHelper {
     fun saveBudgetNotificationStatus(context: Context, status: Boolean) {
         val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
         prefs.edit() { putBoolean(BUDGET_NOTIFY, status) }
+    }
+
+    fun saveReminderStatus(context: Context, status: Boolean) {
+        val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+        prefs.edit() { putBoolean(REMINDER_NOTIFY, status) }
     }
 
     fun saveSelectedCountrySymbol(context: Context, countrySymbol: String) {
@@ -119,6 +125,11 @@ object PrefsHelper {
     fun getNotificationStatus(context: Context): Boolean {
         val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
         return prefs.getBoolean(BUDGET_NOTIFY, false)
+    }
+
+    fun getReminderStatus(context: Context): Boolean {
+        val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+        return prefs.getBoolean(REMINDER_NOTIFY, false)
     }
 
     fun getSelectedCountry(context: Context): String? {

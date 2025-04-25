@@ -51,6 +51,7 @@ dependencies {
     implementation(libs.gson)
     implementation(libs.mpandroidchart)
     implementation(libs.autoimageslider)
+    implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.support.v4)
     implementation(libs.androidx.legacy.support.v4)
     testImplementation(libs.junit)
