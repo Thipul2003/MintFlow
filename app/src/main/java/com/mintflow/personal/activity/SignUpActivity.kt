@@ -94,8 +94,9 @@ class SignUpActivity : AppCompatActivity() {
                 var found: Boolean = false
                 userList.forEach { user ->
                     if (editTextEmail.text.toString() == user.email) {
-                        Toast.makeText(this, "User Already Signed Up! Log In", Toast.LENGTH_SHORT).show()
-                        navigateToLogin()
+                        Toast.makeText(this, "User Already Signed Up! Log In", Toast.LENGTH_SHORT)
+                            .show()
+                        navigateToLogin(user.email, user.password)
                         found = true
                         return@forEach
                     }
@@ -112,7 +113,7 @@ class SignUpActivity : AppCompatActivity() {
 
                     Toast.makeText(this, "Sign up successful", Toast.LENGTH_SHORT).show()
                     resetText()
-                    navigateToLogin()
+                    navigateToLogin(user.email, user.password)
                 }
 
             }
@@ -140,8 +141,11 @@ class SignUpActivity : AppCompatActivity() {
         editTextPassword.text.clear()
     }
 
-    private fun navigateToLogin() {
-        startActivity(Intent(this, LogInActivity::class.java))
+    private fun navigateToLogin(email: String, password: String) {
+        val intent = Intent(this, LogInActivity::class.java)
+        intent.putExtra("email", email)
+        intent.putExtra("password", password)
+        startActivity(intent)
         finish()
     }
 }

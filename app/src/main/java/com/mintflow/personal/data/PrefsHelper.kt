@@ -22,7 +22,7 @@ object PrefsHelper {
     private const val REMINDER_NOTIFY = "reminder_notify"
     private const val SELECTED_COUNTRY_SYMBOL = "selected_country_symbol"
 
-    fun saveUser(context: Context, user: String) {
+    fun saveUser(context: Context, user: String) { //save the logged user
         val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
         prefs.edit() { putString(USER, user) }
     }

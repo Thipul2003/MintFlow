@@ -34,13 +34,13 @@ class LogInActivity : AppCompatActivity() {
         val editTextEmail = findViewById<EditText>(R.id.editTextEmail2)
         val editTextPassword = findViewById<EditText>(R.id.editTextPassword2)
         val toggleBtn = findViewById<ImageView>(R.id.imageView26)
+        val intent = intent
+
         val json = PrefsHelper.getUser(this)
         val userObject = Gson().fromJson(json, User::class.java)
 
-        if (json != null) {
-            editTextEmail.setText(userObject.email)
-            editTextPassword.setText(userObject.password)
-        }
+        editTextEmail.setText(intent.getStringExtra("email"))
+        editTextPassword.setText(intent.getStringExtra("password"))
 
         toggleBtn.setOnClickListener {
             if (visible) {
