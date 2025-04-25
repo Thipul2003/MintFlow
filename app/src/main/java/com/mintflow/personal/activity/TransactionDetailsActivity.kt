@@ -10,6 +10,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
@@ -68,11 +69,14 @@ class TransactionDetailsActivity : AppCompatActivity() {
         category.text = transaction.category
         amount.setText(transaction.price.toString())
 
-        if (transaction.type == "Income")
+        if (transaction.type == "Income") {
             background.setBackgroundColor(ContextCompat.getColor(this, R.color.green))
-        else if (transaction.type == "Expense")
-            background.setBackgroundColor(ContextCompat.getColor(this, R.color.red))
+            editBtn.setBackgroundColor(ContextCompat.getColor(this,R.color.green))
 
+        } else if (transaction.type == "Expense") {
+            background.setBackgroundColor(ContextCompat.getColor(this, R.color.red))
+            editBtn.setBackgroundColor(ContextCompat.getColor(this,R.color.red))
+        }
 
         val categoryList = PrefsHelper.loadCategories(this)
 

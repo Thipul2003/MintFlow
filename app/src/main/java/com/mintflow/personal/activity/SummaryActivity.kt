@@ -48,6 +48,9 @@ class SummaryActivity : AppCompatActivity() {
         user = Gson().fromJson(userJson, User::class.java)
 
         setupMonthSpinner()
+        binding.imageView27.setOnClickListener {
+            finish()
+        }
         //month Selector
         binding.spinner5.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(

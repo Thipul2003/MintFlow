@@ -91,7 +91,7 @@
         <TextView
             android:id="@+id/transaction_nav"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
             android:layout_marginEnd="50dp"
             android:drawableStart="@drawable/currency_exchange"
             android:drawableTint="@color/light_grey"
@@ -104,8 +104,8 @@
 
         <TextView
             android:id="@+id/budget_nav"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
             android:layout_marginStart="50dp"
             android:drawableStart="@drawable/wallet"
             android:drawableTint="@color/light_grey"
@@ -119,7 +119,7 @@
         <TextView
             android:id="@+id/home_nav"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
             android:drawableStart="@drawable/home"
             android:drawableTint="@color/light_grey"
             android:padding="10dp"
@@ -132,7 +132,7 @@
         <TextView
             android:id="@+id/profile_nav"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
             android:drawableStart="@drawable/user_regular"
             android:drawableTint="@color/light_grey"
             android:padding="10dp"
