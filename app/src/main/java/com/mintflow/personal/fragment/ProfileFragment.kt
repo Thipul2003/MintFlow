@@ -46,10 +46,10 @@ class ProfileFragment : Fragment() {
             startActivity(intent)
         }
         exportBtn.setOnClickListener {
-            exportTransactions(context, PrefsHelper.loadTransactions(context, user.email))
+            exportTransactions(context, PrefsHelper.loadTransactions(context, user.email), user)
         }
         restoreBtn.setOnClickListener {
-            val restored = restoreTransactions(context)
+            val restored = restoreTransactions(context, user)
             overwriteSharedPrefsAfterRestore(context, restored)
             Toast.makeText(context, "Restore successful!", Toast.LENGTH_SHORT).show()
 
@@ -67,10 +67,10 @@ class ProfileFragment : Fragment() {
         return view
     }
 
-    private fun exportTransactions(context: Context, transactions: List<Transaction>) {
+    private fun exportTransactions(context: Context, transactions: List<Transaction>, user: User) {
         val gson = Gson()
         val json = gson.toJson(transactions)
-        val fileName = "transactions_backup.json"
+        val fileName = user.email + "_transactions_backup.json"
 
         try {
             context.openFileOutput(fileName, Context.MODE_PRIVATE).use { output ->
@@ -82,8 +82,8 @@ class ProfileFragment : Fragment() {
         }
     }
 
-    private fun restoreTransactions(context: Context): MutableList<Transaction> {
-        val fileName = "transactions_backup.json"
+    private fun restoreTransactions(context: Context, user: User): MutableList<Transaction> {
+        val fileName = user.email + "_transactions_backup.json"
 
         return try {
             val json = context.openFileInput(fileName).bufferedReader().use { it.readText() }
