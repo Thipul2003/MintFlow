@@ -73,22 +73,24 @@ class LogInActivity : AppCompatActivity() {
                 )
 
             } else {
-                if (json == null) {
-                    Toast.makeText(this, "Invalid Credentials", Toast.LENGTH_SHORT)
-                        .show()
-                } else {
-                    if (userObject.email == editTextEmail.text.toString() && userObject.password == editTextPassword.text.toString()) {
+                val userList = PrefsHelper.getUsers(this)
+                var found: Boolean = false
+                userList.forEach { user ->
+                    if (editTextEmail.text.toString() == user.email && editTextPassword.text.toString() == user.password) {
+                        PrefsHelper.saveUser(this, Gson().toJson(user))
                         Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT)
                             .show()
                         startActivity(Intent(this, MainActivity::class.java))
                         finish()
-                    } else {
-                        Toast.makeText(this, "Invalid Credentials", Toast.LENGTH_SHORT)
-                            .show()
+                        found = true
+                        return@forEach
                     }
                 }
 
-
+                if (!found) {
+                    Toast.makeText(this, "Invalid Credentials", Toast.LENGTH_SHORT)
+                        .show()
+                }
             }
         }
 

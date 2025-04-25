@@ -56,7 +56,8 @@ class SignUpActivity : AppCompatActivity() {
                 visible = false
             } else {
                 toggleBtn.setImageResource(R.drawable.eye_regular)
-                editTextPassword.transformationMethod = android.text.method.PasswordTransformationMethod.getInstance()
+                editTextPassword.transformationMethod =
+                    android.text.method.PasswordTransformationMethod.getInstance()
                 visible = true
             }
         }
@@ -89,23 +90,27 @@ class SignUpActivity : AppCompatActivity() {
                 Toast.makeText(this, "Please accept the terms and conditions", Toast.LENGTH_SHORT)
                     .show()
             } else {
-                val json = PrefsHelper.getUser(this)
+                val userList = PrefsHelper.getUsers(this)
+                var found: Boolean = false
+                userList.forEach { user ->
+                    if (editTextEmail.text.toString() == user.email) {
+                        Toast.makeText(this, "User Already Signed Up! Log In", Toast.LENGTH_SHORT).show()
+                        navigateToLogin()
+                        found = true
+                        return@forEach
+                    }
+                }
 
-                if (json != null) {
-                    Toast.makeText(this, "User Already Signed Up! Log In", Toast.LENGTH_SHORT)
-                        .show()
-                    navigateToLogin()
-                } else {
+                if (!found) {
                     val user = User(
                         editTextName.text.toString(),
                         editTextEmail.text.toString(),
                         editTextPassword.text.toString()
                     )
-                    val userJson = Gson().toJson(user)
-                    storeUserPref(userJson)
+                    userList.add(user)
+                    PrefsHelper.saveUsers(this, userList)
 
-                    Toast.makeText(this, "Sign up successful", Toast.LENGTH_SHORT)
-                        .show()
+                    Toast.makeText(this, "Sign up successful", Toast.LENGTH_SHORT).show()
                     resetText()
                     navigateToLogin()
                 }

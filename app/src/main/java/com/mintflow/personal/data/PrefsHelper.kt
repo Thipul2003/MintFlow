@@ -7,10 +7,12 @@ import com.mintflow.personal.model.Transaction
 import androidx.core.content.edit
 import com.mintflow.personal.model.Budget
 import com.mintflow.personal.model.Category
+import com.mintflow.personal.model.User
 
 object PrefsHelper {
     private const val PREF_NAME = "mint_flow_prefs"
     private const val USER = "user"
+    private const val USERS = "users"
     private const val MONTHS = "months"
     private const val CATEGORIES = "categories"
     private const val BUDGET = "categoryBudget"
@@ -23,6 +25,15 @@ object PrefsHelper {
     fun saveUser(context: Context, user: String) {
         val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
         prefs.edit() { putString(USER, user) }
+    }
+
+    fun saveUsers(context: Context, userList: List<User>) {
+        val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+        prefs.edit() {
+            val gson = Gson()
+            val json = gson.toJson(userList)
+            putString(USERS, json)
+        }
     }
 
     fun saveSelectedCountry(context: Context, countryCode: String) {
@@ -143,6 +154,14 @@ object PrefsHelper {
     fun getUser(context: Context): String? {
         val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
         return prefs.getString(USER, null)
+    }
+
+    fun getUsers(context: Context): MutableList<User> {
+        val sharedPreferences = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+        val gson = Gson()
+        val json = sharedPreferences.getString(USERS, null)
+        val type = object : TypeToken<MutableList<User>>() {}.type
+        return gson.fromJson(json, type) ?: mutableListOf()
     }
 
     fun loadTransactions(context: Context, userEmail: String): MutableList<Transaction> {  //done
