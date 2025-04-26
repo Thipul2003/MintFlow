@@ -23,6 +23,7 @@ import com.mintflow.personal.activity.CreateBudgetActivity
 import com.mintflow.personal.activity.CreateMonthlyBudgetActivity
 import com.mintflow.personal.adapter.BudgetAdapter
 import com.mintflow.personal.adapter.MonthAdapter
+import com.mintflow.personal.data.NotifyManager
 import com.mintflow.personal.data.PrefsHelper
 import com.mintflow.personal.model.User
 
@@ -155,7 +156,10 @@ class BudgetFragment : Fragment() {
             exceedMsgBtn.visibility = View.VISIBLE
             progressMonth.progressTintList =
                 ContextCompat.getColorStateList(context, R.color.red)
+            NotifyManager().sendBudgetExceedNotification(context, "Monthly Budget Exceeded")
         }
+
+
         if (remaining.toInt() == 0) {
             exceedMsgBtn.visibility = View.VISIBLE
             exceedMsgBtn.text = "at limit"
@@ -169,26 +173,10 @@ class BudgetFragment : Fragment() {
         }
         monthOutOfTotal.text =
             "$currentCurrency%.2f of $currentCurrency%.2f".format(total, budgetTotal)
-//        totalBudgetTextView.text = "$currentCurrency %.2f".format(totalBudget)
         totalBudgetTextView.text = "$currentCurrency $budgetTotal"
         progressMonth.progress = percent
 
         recyclerView.adapter = BudgetAdapter(filteredCategoryBudgets, context)
-    }
-
-    private fun loadMonthlyBudgetData(month: Int) {
-        val budgetData = PrefsHelper.loadBudgets(context, user.email)
-        var total = 0.0
-        for (budget in budgetData) {
-            val calendar = Calendar.getInstance()
-            val transactionYear = calendar.get(Calendar.YEAR)
-
-            if (budget.month == month && transactionYear == budget.year) {
-                val amount = budget.budget
-                total = amount
-            }
-        }
-
     }
 
 }

@@ -12,6 +12,7 @@ import com.mintflow.personal.model.Transaction
 import com.mintflow.personal.model.User
 
 class NotifyManager {
+
     fun createNotificationChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val name = "CategoryBudget Alerts"
@@ -68,5 +69,18 @@ class NotifyManager {
         val notificationId = category.hashCode()
         notificationManager.notify(notificationId, builder.build())
     }
+
+    public fun sendBudgetExceedNotification(context: Context, message: String) {
+        val builder = NotificationCompat.Builder(context, "BUDGET_ALERTS")
+            .setSmallIcon(R.drawable.calender)
+            .setContentTitle("Monthly Budget")
+            .setContentText(message)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setAutoCancel(true)
+
+        val notificationManager = NotificationManagerCompat.from(context)
+        notificationManager.notify(100, builder.build())
+    }
+
 
 }
