@@ -10,17 +10,15 @@ import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.core.content.ContextCompat
-import androidx.core.graphics.red
-import androidx.core.graphics.toColor
 import androidx.recyclerview.widget.RecyclerView
 import com.mintflow.personal.R
 import com.mintflow.personal.data.PrefsHelper
-import com.mintflow.personal.model.Budget
+import com.mintflow.personal.model.CategoryBudget
 import androidx.core.graphics.toColorInt
 import com.mintflow.personal.data.CategoryMap
 
 class BudgetAdapter(
-    private val budgetCategories: List<Budget>,
+    private val categoryBudgetCategories: List<CategoryBudget>,
     private val context: Context
 ) :
     RecyclerView.Adapter<BudgetAdapter.BudgetVH>() {
@@ -36,7 +34,7 @@ class BudgetAdapter(
 
     @SuppressLint("SetTextI18n", "UseCompatTextViewDrawableApis")
     override fun onBindViewHolder(holder: BudgetVH, position: Int) {
-        val item = budgetCategories[position]
+        val item = categoryBudgetCategories[position]
 
         val currency = PrefsHelper.getSelectedCountrySymbol(context)
         holder.category.text = item.category
@@ -56,7 +54,7 @@ class BudgetAdapter(
         holder.remainingBudget.text = "Remaining " + currency + remaining
 
         if (remaining <= 0) {
-            holder.warningMsg.text = "Budget Exceeded!"
+            holder.warningMsg.text = "CategoryBudget Exceeded!"
             holder.warningMsg.visibility = View.VISIBLE
             holder.warningMsg.setTextColor(Color.RED)
             holder.warningImage.visibility = View.VISIBLE
@@ -77,7 +75,7 @@ class BudgetAdapter(
 
     }
 
-    override fun getItemCount(): Int = budgetCategories.size
+    override fun getItemCount(): Int = categoryBudgetCategories.size
 
     class BudgetVH(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val warningImage: ImageView = itemView.findViewById(R.id.imageView16)

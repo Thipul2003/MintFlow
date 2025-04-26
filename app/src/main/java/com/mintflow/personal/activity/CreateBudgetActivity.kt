@@ -1,38 +1,35 @@
 package com.mintflow.personal.activity
 
-import android.Manifest
-import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.icu.util.Calendar
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
-import android.widget.CompoundButton
 import android.widget.EditText
 import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.android.material.button.MaterialButton
-import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.gson.Gson
 import com.mintflow.personal.R
 import com.mintflow.personal.adapter.CategoryAdapter
 import com.mintflow.personal.data.NotifyManager
 import com.mintflow.personal.data.PrefsHelper
 import com.mintflow.personal.listener.AmountListener
-import com.mintflow.personal.model.Budget
 import com.mintflow.personal.model.Category
+import com.mintflow.personal.model.CategoryBudget
 import com.mintflow.personal.model.User
 
 class CreateBudgetActivity : AppCompatActivity() {
 
     private lateinit var user: User
+    private lateinit var currency: String
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,7 +43,7 @@ class CreateBudgetActivity : AppCompatActivity() {
         }
 
         val backBtn = findViewById<TextView>(R.id.textView36)
-        val currency = findViewById<TextView>(R.id.textView39)
+        val currencyTextView = findViewById<TextView>(R.id.textView39)
         val budgetEditText = findViewById<EditText>(R.id.editTextBudget)
         val spinner = findViewById<Spinner>(R.id.spinner4)
         val addBudgetBtn = findViewById<MaterialButton>(R.id.addBudgetBtn)
@@ -55,9 +52,8 @@ class CreateBudgetActivity : AppCompatActivity() {
 
         NotifyManager().createNotificationChannel(this)
 
-        checkForPermission()
-
-        currency.text = PrefsHelper.getSelectedCountrySymbol(this)
+        currency = PrefsHelper.getSelectedCountrySymbol(this).toString()
+        currencyTextView.text = currency
 
         val categoryList = PrefsHelper.loadCategories(this)
 
@@ -85,28 +81,50 @@ class CreateBudgetActivity : AppCompatActivity() {
                 Toast.makeText(this, "Select category", Toast.LENGTH_SHORT).show()
             } else {
 
-                val newBudget = Budget(
-                    category = selectedCategory,
-                    spent = 0.0,
-                    budget = clearText.toDouble(),
-                    month = Calendar.getInstance().get(Calendar.MONTH),
-                    year = Calendar.getInstance().get(Calendar.YEAR),
-                )
+                val allBudgets = PrefsHelper.loadBudgets(this, user.email)
+                val calendar = Calendar.getInstance()
+                val currentYear = calendar.get(Calendar.YEAR)
+                val currentMonth = calendar.get(Calendar.MONTH)
+                var budgetTotal = 0.0
+                allBudgets
+                    .filter { it.month == currentMonth && it.year == currentYear }
+                    .map {
+                        budgetTotal = it.budget
+                    }
 
-                val budgets = PrefsHelper.loadCategoryBudgets(this, user.email)
-                budgets.add(newBudget)
+                if (clearText.toInt() > budgetTotal) {
+                    AlertDialog.Builder(this)
+                        .setTitle("Reminder")
+                        .setCancelable(true)
+                        .setPositiveButton("Okay", null)
+                        .setIcon(AppCompatResources.getDrawable(this, R.drawable.warning))
+                        .setMessage("Please keep category budgets within your monthly budget limit of $currency $budgetTotal.")
+                        .show()
+                } else {
+                    val newCategoryBudget = CategoryBudget(
+                        category = selectedCategory,
+                        spent = 0.0,
+                        budget = clearText.toDouble(),
+                        month = Calendar.getInstance().get(Calendar.MONTH),
+                        year = Calendar.getInstance().get(Calendar.YEAR),
+                    )
 
-                PrefsHelper.saveCategoryBudgets(this, budgets, user.email)
-                PrefsHelper.updateAllBudgetSpent(
-                    this, user.email
-                )
-                if (PrefsHelper.getNotificationStatus(this)) {
-                    NotifyManager().checkAndNotifyBudgetStatus(this, user)
+                    val budgets = PrefsHelper.loadCategoryBudgets(this, user.email)
+                    budgets.add(newCategoryBudget)
+
+                    PrefsHelper.saveCategoryBudgets(this, budgets, user.email)
+                    PrefsHelper.updateAllBudgetSpent(
+                        this, user.email
+                    )
+                    if (PrefsHelper.getNotificationStatus(this)) {
+                        NotifyManager().checkAndNotifyBudgetStatus(this, user)
+                    }
+
+
+                    Toast.makeText(this, "CategoryBudget added", Toast.LENGTH_SHORT).show()
+                    navigateToHome()
                 }
 
-
-                Toast.makeText(this, "Budget added", Toast.LENGTH_SHORT).show()
-                navigateToHome()
 
             }
         }
@@ -124,33 +142,5 @@ class CreateBudgetActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         PrefsHelper.updateAllBudgetSpent(this, user.email)
-    }
-
-
-    override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<out String>,
-        grantResults: IntArray
-    ) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        if (requestCode == 101) {
-            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-            } else {
-//                checkForPermission()
-            }
-        }
-    }
-
-    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-    private fun checkForPermission() {
-        if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
-            != PackageManager.PERMISSION_GRANTED
-        ) {
-            requestPermissions(
-                arrayOf(Manifest.permission.POST_NOTIFICATIONS),
-                101
-            )
-        }
-
     }
 }

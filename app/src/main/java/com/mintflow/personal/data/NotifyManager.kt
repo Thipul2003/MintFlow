@@ -13,7 +13,7 @@ import com.mintflow.personal.model.User
 class NotifyManager {
     fun createNotificationChannel(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val name = "Budget Alerts"
+            val name = "CategoryBudget Alerts"
             val descriptionText = "Alerts when you exceed or approach your budget"
             val importance = NotificationManager.IMPORTANCE_HIGH
             val channel = NotificationChannel("BUDGET_ALERTS", name, importance).apply {
@@ -26,7 +26,7 @@ class NotifyManager {
         }
     }
 
-    fun checkAndNotifyBudgetStatus(context: Context , user: User) {
+    fun checkAndNotifyBudgetStatus(context: Context, user: User) {
         val budgetList = PrefsHelper.loadCategoryBudgets(context, user.email)
 
         for (budget in budgetList) {
@@ -49,7 +49,7 @@ class NotifyManager {
     private fun sendBudgetNotification(context: Context, category: String, message: String) {
         val builder = NotificationCompat.Builder(context, "BUDGET_ALERTS")
             .setSmallIcon(R.drawable.notification)
-            .setContentTitle("Budget Alert: $category")
+            .setContentTitle("CategoryBudget Alert: $category")
             .setContentText(message)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)

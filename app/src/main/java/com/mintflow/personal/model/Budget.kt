@@ -3,7 +3,6 @@ package com.mintflow.personal.model
 import java.util.Calendar
 
 data class Budget(
-    var category: String,
     var spent: Double,
     var budget: Double,
     var month: Int = Calendar.getInstance().get(Calendar.MONTH),

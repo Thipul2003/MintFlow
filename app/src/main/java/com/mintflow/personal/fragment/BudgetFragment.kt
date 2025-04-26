@@ -20,6 +20,7 @@ import com.google.android.material.button.MaterialButton
 import com.google.gson.Gson
 import com.mintflow.personal.R
 import com.mintflow.personal.activity.CreateBudgetActivity
+import com.mintflow.personal.activity.CreateMonthlyBudgetActivity
 import com.mintflow.personal.adapter.BudgetAdapter
 import com.mintflow.personal.adapter.MonthAdapter
 import com.mintflow.personal.data.PrefsHelper
@@ -54,11 +55,15 @@ class BudgetFragment : Fragment() {
         val userJson = PrefsHelper.getUser(context)
         user = Gson().fromJson(userJson, User::class.java)
 
-
         spinner.adapter = MonthAdapter(context, R.layout.month_view_item, monthList)
         val currentMonthIndex = Calendar.getInstance().get(Calendar.MONTH)
         spinner.setSelection(currentMonthIndex)
 
+        setMonthBudgetBtn.setOnClickListener {
+            val intent = Intent(requireContext(), CreateMonthlyBudgetActivity::class.java)
+            startActivity(intent)
+            requireActivity().finish()
+        }
         spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(
                 parent: AdapterView<*>,
@@ -67,6 +72,7 @@ class BudgetFragment : Fragment() {
                 id: Long
             ) {
                 loadBudgetData(position)
+//                loadMonthlyBudgetData(position)
             }
 
             override fun onNothingSelected(parent: AdapterView<*>) {
@@ -120,14 +126,22 @@ class BudgetFragment : Fragment() {
             }
         }
 
-        val allBudgets = PrefsHelper.loadCategoryBudgets(context, user.email)
+        val allCategoryBudgets = PrefsHelper.loadCategoryBudgets(context, user.email)
+        val allBudgets = PrefsHelper.loadBudgets(context, user.email)
+        var budgetTotal = 0.0
         val filteredBudgets = allBudgets
+            .filter { it.month == month && it.year == currentYear }
+            .map {
+                budgetTotal = it.budget
+            }
+
+        val filteredCategoryBudgets = allCategoryBudgets
             .filter { it.month == month && it.year == currentYear }
             .map {
                 it.spent = categoryExpenseMap[it.category] ?: 0.0
                 it
             }
-        filteredBudgets.forEach { budget ->
+        filteredCategoryBudgets.forEach { budget ->
             totalBudget += budget.budget
         }
         val remaining = totalBudget - total
@@ -151,15 +165,30 @@ class BudgetFragment : Fragment() {
         }
         if (totalBudget == 0.0) {
             exceedMsgBtn.visibility = View.VISIBLE
-            exceedMsgBtn.text = "No budget set for this month"
+            exceedMsgBtn.text = "budget not set"
         }
         monthOutOfTotal.text =
-            "$currentCurrency%.2f of $currentCurrency%.2f".format(total, totalBudget)
-        totalBudgetTextView.text = "$currentCurrency %.2f".format(totalBudget)
-
+            "$currentCurrency%.2f of $currentCurrency%.2f".format(total, budgetTotal)
+//        totalBudgetTextView.text = "$currentCurrency %.2f".format(totalBudget)
+        totalBudgetTextView.text = "$currentCurrency $budgetTotal"
         progressMonth.progress = percent
 
-        recyclerView.adapter = BudgetAdapter(filteredBudgets, context)
+        recyclerView.adapter = BudgetAdapter(filteredCategoryBudgets, context)
+    }
+
+    private fun loadMonthlyBudgetData(month: Int) {
+        val budgetData = PrefsHelper.loadBudgets(context, user.email)
+        var total = 0.0
+        for (budget in budgetData) {
+            val calendar = Calendar.getInstance()
+            val transactionYear = calendar.get(Calendar.YEAR)
+
+            if (budget.month == month && transactionYear == budget.year) {
+                val amount = budget.budget
+                total = amount
+            }
+        }
+
     }
 
 }

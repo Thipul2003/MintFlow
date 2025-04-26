@@ -6,6 +6,7 @@ import com.google.gson.reflect.TypeToken
 import com.mintflow.personal.model.Transaction
 import androidx.core.content.edit
 import com.mintflow.personal.model.Budget
+import com.mintflow.personal.model.CategoryBudget
 import com.mintflow.personal.model.Category
 import com.mintflow.personal.model.User
 
@@ -15,7 +16,8 @@ object PrefsHelper {
     private const val USERS = "users"
     private const val MONTHS = "months"
     private const val CATEGORIES = "categories"
-    private const val BUDGET = "categoryBudget"
+    private const val CATEGORY_BUDGET = "categoryBudget"
+    private const val BUDGET = "monthlyBudget"
     private const val TRANSACTIONS = "transactions"
     private const val SELECTED_COUNTRY = "selected_country"
     private const val BUDGET_NOTIFY = "budget_notify"
@@ -69,10 +71,22 @@ object PrefsHelper {
         }
     }
 
-    fun saveCategoryBudgets(context: Context, budgets: List<Budget>, userEmail: String) {
+    fun saveCategoryBudgets(
+        context: Context,
+        categoryBudgets: List<CategoryBudget>,
+        userEmail: String
+    ) {
         val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
         prefs.edit() {
-            val json = Gson().toJson(budgets)
+            val json = Gson().toJson(categoryBudgets)
+            putString(CATEGORY_BUDGET + "_" + userEmail, json)
+        }
+    }
+
+    fun saveBudget(context: Context, monthlyBudget: List<Budget>, userEmail: String) {
+        val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+        prefs.edit() {
+            val json = Gson().toJson(monthlyBudget)
             putString(BUDGET + "_" + userEmail, json)
         }
     }
@@ -189,7 +203,14 @@ object PrefsHelper {
     }
 
 
-    fun loadCategoryBudgets(context: Context, userEmail: String): MutableList<Budget> {
+    fun loadCategoryBudgets(context: Context, userEmail: String): MutableList<CategoryBudget> {
+        val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
+        val json = prefs.getString(CATEGORY_BUDGET + "_" + userEmail, null)
+        val type = object : TypeToken<MutableList<CategoryBudget>>() {}.type
+        return Gson().fromJson(json, type) ?: mutableListOf()
+    }
+
+    fun loadBudgets(context: Context, userEmail: String): MutableList<Budget> {
         val prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
         val json = prefs.getString(BUDGET + "_" + userEmail, null)
         val type = object : TypeToken<MutableList<Budget>>() {}.type
