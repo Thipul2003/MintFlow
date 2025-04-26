@@ -20,6 +20,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.mintflow.personal.R
+import com.mintflow.personal.data.PrefsHelper
 import com.mintflow.personal.fragment.BudgetFragment
 import com.mintflow.personal.fragment.HomeFragment
 import com.mintflow.personal.fragment.ProfileFragment
@@ -53,7 +54,7 @@ class MainActivity : AppCompatActivity() {
         val from = intent.getStringExtra("from")
 
         checkForPermission()
-
+        switchOnAlertsByDefault()
         if (from != null) {
             if (from == "createBudget") {
                 changeFragment(
@@ -165,6 +166,7 @@ class MainActivity : AppCompatActivity() {
         }
 
     }
+
     override fun onRequestPermissionsResult(
         requestCode: Int,
         permissions: Array<out String>,
@@ -295,5 +297,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun reverseBackgroundColor(main: ConstraintLayout) {
         main.setBackgroundColor(ContextCompat.getColor(this, R.color.default_white_background))
+    }
+
+    private fun switchOnAlertsByDefault() {
+        PrefsHelper.saveBudgetNotificationStatus(this, true)
     }
 }

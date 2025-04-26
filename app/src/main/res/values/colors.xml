@@ -20,6 +20,7 @@
     <color name="grey">#666666</color>
     <color name="dark_white">#A1FCFCFC</color>
     <color name="soft_purple">#EEE5FF</color>
+    <color name="dark_red">#ED3D3D</color>
 
     <color name="food_icon">#FFA500</color>
     <color name="food_bg">#FFE5B4</color>

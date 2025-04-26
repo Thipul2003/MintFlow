@@ -75,7 +75,7 @@ class CreateMonthlyBudgetActivity : AppCompatActivity() {
                     this, user.email
                 )
                 if (PrefsHelper.getNotificationStatus(this)) {
-                    NotifyManager().checkAndNotifyBudgetStatus(this, user)
+//                    NotifyManager().checkAndNotifyCategoryBudgetStatus(this, user)
                 }
 
 

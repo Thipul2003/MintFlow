@@ -8,6 +8,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import com.google.gson.Gson
 import com.mintflow.personal.R
+import com.mintflow.personal.model.Transaction
 import com.mintflow.personal.model.User
 
 class NotifyManager {
@@ -26,23 +27,32 @@ class NotifyManager {
         }
     }
 
-    fun checkAndNotifyBudgetStatus(context: Context, user: User) {
+    fun checkAndNotifyCategoryBudgetStatus(
+        context: Context,
+        user: User,
+        newTransaction: Transaction
+    ) {
         val budgetList = PrefsHelper.loadCategoryBudgets(context, user.email)
 
         for (budget in budgetList) {
-            val percent =
-                ((budget.spent / budget.budget) * 100).coerceAtMost(100.0).toInt()
-            val remaining = budget.budget - budget.spent
+            if (budget.category == newTransaction.category) {
+                val percent =
+                    ((budget.spent / budget.budget) * 100).coerceAtMost(100.0).toInt()
+                val remaining = budget.budget - budget.spent
 
-            val message = when {
-                remaining <= 0 -> "You've exceeded your ${budget.category} budget!"
-                percent in 81..99 -> "You've near your ${budget.category} budget!"
-                else -> null
+                val message = when {
+                    remaining < 0 -> "You've exceeded your ${budget.category} budget!"
+                    remaining.toInt() == 0 -> "You've at your ${budget.category} budget limit!"
+                    percent in 81..99 -> "You've near your ${budget.category} budget!"
+                    else -> null
+                }
+
+                message?.let {
+                    sendBudgetNotification(context, budget.category, it)
+                }
+
             }
 
-            message?.let {
-                sendBudgetNotification(context, budget.category, it)
-            }
         }
     }
 

@@ -120,7 +120,7 @@ class IncomeExpenseActivity : AppCompatActivity() {
 
                     PrefsHelper.updateAllBudgetSpent(this, user.email)
                     if (PrefsHelper.getNotificationStatus(this)) {
-                        NotifyManager().checkAndNotifyBudgetStatus(this, user)
+                        NotifyManager().checkAndNotifyCategoryBudgetStatus(this, user, newTransaction)
                     }
 
                     Toast.makeText(this, "Transaction Added", Toast.LENGTH_SHORT).show()

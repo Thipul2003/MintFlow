@@ -71,11 +71,11 @@ class TransactionDetailsActivity : AppCompatActivity() {
 
         if (transaction.type == "Income") {
             background.setBackgroundColor(ContextCompat.getColor(this, R.color.green))
-            editBtn.setBackgroundColor(ContextCompat.getColor(this,R.color.green))
+            editBtn.setBackgroundColor(ContextCompat.getColor(this, R.color.green))
 
         } else if (transaction.type == "Expense") {
             background.setBackgroundColor(ContextCompat.getColor(this, R.color.red))
-            editBtn.setBackgroundColor(ContextCompat.getColor(this,R.color.red))
+            editBtn.setBackgroundColor(ContextCompat.getColor(this, R.color.red))
         }
 
         val categoryList = PrefsHelper.loadCategories(this)
@@ -140,7 +140,7 @@ class TransactionDetailsActivity : AppCompatActivity() {
                 PrefsHelper.updateAllBudgetSpent(this, user.email)
 
                 if (PrefsHelper.getNotificationStatus(this)) {
-                    NotifyManager().checkAndNotifyBudgetStatus(this, user)
+                    NotifyManager().checkAndNotifyCategoryBudgetStatus(this, user, editTransaction)
                 }
                 Toast.makeText(this, "Transaction Updated", Toast.LENGTH_SHORT).show()
                 navigateToHome()

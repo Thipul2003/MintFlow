@@ -45,7 +45,7 @@ class HomeFragment : Fragment() {
         val currentYear = currentCalendar.get(Calendar.YEAR)
         val currentMonth = currentCalendar.get(Calendar.MONTH)
 
-        val transactions = PrefsHelper.loadTransactions(context,user.email)
+        val transactions = PrefsHelper.loadTransactions(context, user.email)
         val monthlyTransactions = mutableListOf<Transaction>()
         var totalIncome = 0.0
         var totalExpense = 0.0
@@ -72,6 +72,12 @@ class HomeFragment : Fragment() {
         balanceText.text = currency + " " + (totalIncome - totalExpense).toString()
         incomeText.text = currency + " " + totalIncome.toString()
         expenseText.text = currency + " " + totalExpense.toString()
+
+        if ((totalIncome - totalExpense) >= 0.0) {
+            balanceText.setTextColor(resources.getColor(R.color.white))
+        } else {
+            balanceText.setTextColor(resources.getColor(R.color.dark_red))
+        }
 
         val transactionAdapter = TransactionAdapter(monthlyTransactions, context)
 

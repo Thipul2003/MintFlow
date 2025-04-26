@@ -9,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.mintflow.personal.R
@@ -53,14 +54,26 @@ class BudgetAdapter(
 
         holder.remainingBudget.text = "Remaining " + currency + remaining
 
-        if (remaining <= 0) {
-            holder.warningMsg.text = "CategoryBudget Exceeded!"
+        if (remaining < 0) {
+            holder.warningMsg.text = "${item.category} Budget Exceeded!"
             holder.warningMsg.visibility = View.VISIBLE
             holder.warningMsg.setTextColor(Color.RED)
             holder.warningImage.visibility = View.VISIBLE
             holder.progressBar.progressTintList =
                 ContextCompat.getColorStateList(context, R.color.red)
+            holder.remainingBudget.text = "Exceeded " + currency + "${item.spent - item.budget}"
+
+        }
+        if (remaining.toInt() == 0) {
+            holder.warningMsg.text = "${item.category} Budget at limit!"
+            holder.warningMsg.visibility = View.VISIBLE
+            holder.warningMsg.setTextColor(ContextCompat.getColor(context, R.color.gift_icon))
+            holder.warningImage.visibility = View.VISIBLE
+            holder.progressBar.progressTintList =
+                ContextCompat.getColorStateList(context, R.color.gift_icon)
             holder.remainingBudget.text = "Remaining " + currency + "0.0"
+            holder.warningImage.setColorFilter("#FFD700".toColorInt())
+
 
         }
         if (percent in 81..99) {
