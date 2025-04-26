@@ -74,57 +74,79 @@ class CreateBudgetActivity : AppCompatActivity() {
             if (amount.isEmpty()) {
                 budgetEditText.error = "Enter amount"
                 Toast.makeText(this, "Select category", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             } else if (clearText == "0" || clearText == "0.00") {
                 budgetEditText.error = "Enter valid amount"
                 Toast.makeText(this, "Enter valid amount", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             } else if (selectedCategory == "Select Category") {
                 Toast.makeText(this, "Select category", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
             } else {
 
+                // Load monthly and category budgets
                 val allBudgets = PrefsHelper.loadBudgets(this, user.email)
+                val allCategoryBudgets = PrefsHelper.loadCategoryBudgets(this, user.email)
                 val calendar = Calendar.getInstance()
                 val currentYear = calendar.get(Calendar.YEAR)
                 val currentMonth = calendar.get(Calendar.MONTH)
-                var budgetTotal = 0.0
-                allBudgets
-                    .filter { it.month == currentMonth && it.year == currentYear }
-                    .map {
-                        budgetTotal = it.budget
-                    }
 
-                if (clearText.toInt() > budgetTotal) {
+                val monthlyBudget = allBudgets
+                    .firstOrNull { it.month == currentMonth && it.year == currentYear }
+                    ?.budget ?: 0.0
+
+                val existingCategoryBudgetTotal = allCategoryBudgets
+                    .filter { it.month == currentMonth && it.year == currentYear }
+                    .sumOf { it.budget }
+                val existingCategory = allCategoryBudgets
+                    .filter { it.month == currentMonth && it.year == currentYear && it.category == selectedCategory }
+
+                val newCategoryBudgetAmount = clearText.toDouble()
+
+                // NOW checking if (existing total + new one) exceeds monthly
+                if ((existingCategoryBudgetTotal + newCategoryBudgetAmount) > monthlyBudget) {
                     AlertDialog.Builder(this)
                         .setTitle("Reminder")
                         .setCancelable(true)
                         .setPositiveButton("Okay", null)
                         .setIcon(AppCompatResources.getDrawable(this, R.drawable.warning))
-                        .setMessage("Please keep category budgets within your monthly budget limit of $currency $budgetTotal.")
+                        .setMessage("Adding this category budget will exceed your monthly budget limit of $currency $monthlyBudget.")
                         .show()
-                } else {
-                    val newCategoryBudget = CategoryBudget(
-                        category = selectedCategory,
-                        spent = 0.0,
-                        budget = clearText.toDouble(),
-                        month = Calendar.getInstance().get(Calendar.MONTH),
-                        year = Calendar.getInstance().get(Calendar.YEAR),
-                    )
-
-                    val budgets = PrefsHelper.loadCategoryBudgets(this, user.email)
-                    budgets.add(newCategoryBudget)
-
-                    PrefsHelper.saveCategoryBudgets(this, budgets, user.email)
-                    PrefsHelper.updateAllBudgetSpent(
-                        this, user.email
-                    )
-                    if (PrefsHelper.getNotificationStatus(this)) {
-                        NotifyManager().checkAndNotifyBudgetStatus(this, user)
-                    }
-
-
-                    Toast.makeText(this, "CategoryBudget added", Toast.LENGTH_SHORT).show()
-                    navigateToHome()
+                    return@setOnClickListener
                 }
 
+                if (existingCategory.isNotEmpty()) {
+                    AlertDialog.Builder(this)
+                        .setTitle("Warning")
+                        .setCancelable(true)
+                        .setPositiveButton("Okay", null)
+                        .setIcon(AppCompatResources.getDrawable(this, R.drawable.logo))
+                        .setMessage("Category Already added")
+                        .show()
+                    return@setOnClickListener
+                }
+
+                // Else add the new category budget
+                val newCategoryBudget = CategoryBudget(
+                    category = selectedCategory,
+                    spent = 0.0,
+                    budget = newCategoryBudgetAmount,
+                    month = currentMonth,
+                    year = currentYear,
+                )
+
+                val budgets = PrefsHelper.loadCategoryBudgets(this, user.email)
+                budgets.add(newCategoryBudget)
+
+                PrefsHelper.saveCategoryBudgets(this, budgets, user.email)
+                PrefsHelper.updateAllBudgetSpent(this, user.email)
+
+                if (PrefsHelper.getNotificationStatus(this)) {
+//                    NotifyManager().checkAndNotifyCategoryBudgetStatus(this, user, null)
+                }
+
+                Toast.makeText(this, "Category Budget added", Toast.LENGTH_SHORT).show()
+                navigateToHome()
 
             }
         }
