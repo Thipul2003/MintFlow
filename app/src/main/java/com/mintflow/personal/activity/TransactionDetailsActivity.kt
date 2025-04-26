@@ -110,7 +110,7 @@ class TransactionDetailsActivity : AppCompatActivity() {
             finish()
         }
 
-        editBtn.setOnClickListener {
+        editBtn.setOnClickListener @androidx.annotation.RequiresPermission(android.Manifest.permission.POST_NOTIFICATIONS) {
             val amountText = amount.text.toString()
             val titleText = title.text.toString()
             val cleanedAmount = amountText.replace(",", "")
@@ -140,7 +140,16 @@ class TransactionDetailsActivity : AppCompatActivity() {
                 PrefsHelper.updateAllBudgetSpent(this, user.email)
 
                 if (PrefsHelper.getNotificationStatus(this)) {
-                    NotifyManager().checkAndNotifyCategoryBudgetStatus(this, user, editTransaction)
+                    NotifyManager().checkAndNotifyCategoryBudgetStatus(
+                        this,
+                        user,
+                        editTransaction
+                    )
+                    NotifyManager().notifyMonthlyBudgetStatus(
+                        this,
+                        "Sorry this months' budget just exceeded",
+                        user
+                    )
                 }
                 Toast.makeText(this, "Transaction Updated", Toast.LENGTH_SHORT).show()
                 navigateToHome()

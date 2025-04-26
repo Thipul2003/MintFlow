@@ -3,9 +3,12 @@ package com.mintflow.personal.data
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
+import android.icu.util.Calendar
 import android.os.Build
+import android.view.View
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.ContextCompat
 import com.google.gson.Gson
 import com.mintflow.personal.R
 import com.mintflow.personal.model.Transaction
@@ -70,17 +73,43 @@ class NotifyManager {
         notificationManager.notify(notificationId, builder.build())
     }
 
-    public fun sendBudgetExceedNotification(context: Context, message: String) {
-        val builder = NotificationCompat.Builder(context, "BUDGET_ALERTS")
-            .setSmallIcon(R.drawable.calender)
-            .setContentTitle("Monthly Budget")
-            .setContentText(message)
-            .setPriority(NotificationCompat.PRIORITY_HIGH)
-            .setAutoCancel(true)
+    fun notifyMonthlyBudgetStatus(context: Context, message: String, user: User) {
+        val currentYear = Calendar.getInstance().get(Calendar.YEAR)
+        val currentMonth = Calendar.getInstance().get(Calendar.MONTH)
 
-        val notificationManager = NotificationManagerCompat.from(context)
-        notificationManager.notify(100, builder.build())
+        val allBudgets = PrefsHelper.loadBudgets(context, user.email)
+        val allTransactions = PrefsHelper.loadTransactions(context, user.email)
+        var totalSpent = 0.0
+
+        for (transaction in allTransactions) {
+            val calendar = Calendar.getInstance()
+            calendar.time = transaction.date
+            val transactionYear = calendar.get(Calendar.YEAR)
+            val transactionMonth = calendar.get(Calendar.MONTH)
+
+            if (transaction.type == "Expense" && transactionMonth == currentMonth && transactionYear == currentYear) {
+                val amount = transaction.price
+                totalSpent += amount
+            }
+        }
+
+        val monthlyBudget = allBudgets
+            .firstOrNull { it.month == currentMonth && it.year == currentYear }
+            ?.budget ?: 0.0
+
+        val remaining = monthlyBudget - totalSpent
+
+        if (remaining < 0) {
+            val builder = NotificationCompat.Builder(context, "BUDGET_ALERTS")
+                .setSmallIcon(R.drawable.calender)
+                .setContentTitle("Monthly Budget Exceeded")
+                .setContentText(message)
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setAutoCancel(true)
+
+            val notificationManager = NotificationManagerCompat.from(context)
+            notificationManager.notify(100, builder.build())
+        }
     }
-
 
 }

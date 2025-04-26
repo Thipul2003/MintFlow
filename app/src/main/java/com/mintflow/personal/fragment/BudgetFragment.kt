@@ -156,7 +156,6 @@ class BudgetFragment : Fragment() {
             exceedMsgBtn.visibility = View.VISIBLE
             progressMonth.progressTintList =
                 ContextCompat.getColorStateList(context, R.color.red)
-            NotifyManager().sendBudgetExceedNotification(context, "Monthly Budget Exceeded")
         }
 
 
@@ -165,7 +164,7 @@ class BudgetFragment : Fragment() {
             exceedMsgBtn.text = "at limit"
             exceedMsgBtn.setBackgroundColor(ContextCompat.getColor(context, R.color.food_icon))
             progressMonth.progressTintList =
-                ContextCompat.getColorStateList(context, R.color.red)
+                ContextCompat.getColorStateList(context, R.color.gift_icon)
         }
         if (budgetTotal == 0.0) {
             exceedMsgBtn.visibility = View.VISIBLE
