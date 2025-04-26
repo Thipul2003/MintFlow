@@ -144,9 +144,9 @@ class BudgetFragment : Fragment() {
         filteredCategoryBudgets.forEach { budget ->
             totalBudget += budget.budget
         }
-        val remaining = totalBudget - total
-        val percent = if (totalBudget > 0) {
-            ((total / totalBudget) * 100).coerceAtMost(100.0).toInt()
+        val remaining = budgetTotal - total
+        val percent = if (budgetTotal > 0) {
+            ((total / budgetTotal) * 100).coerceAtMost(100.0).toInt()
         } else 0
 
 
@@ -163,7 +163,7 @@ class BudgetFragment : Fragment() {
             progressMonth.progressTintList =
                 ContextCompat.getColorStateList(context, R.color.red)
         }
-        if (totalBudget == 0.0) {
+        if (budgetTotal == 0.0) {
             exceedMsgBtn.visibility = View.VISIBLE
             exceedMsgBtn.text = "budget not set"
         }
