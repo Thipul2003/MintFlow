@@ -141,10 +141,6 @@ class CreateBudgetActivity : AppCompatActivity() {
                 PrefsHelper.saveCategoryBudgets(this, budgets, user.email)
                 PrefsHelper.updateAllBudgetSpent(this, user.email)
 
-                if (PrefsHelper.getNotificationStatus(this)) {
-//                    NotifyManager().checkAndNotifyCategoryBudgetStatus(this, user, null)
-                }
-
                 Toast.makeText(this, "Category Budget added", Toast.LENGTH_SHORT).show()
                 navigateToHome()
 
